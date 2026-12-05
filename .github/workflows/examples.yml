@@ -1,0 +1,68 @@
+# Check every example on the site against the LATEST RELEASED Zebra compiler.
+#
+# The site states what the compiler prints, word for word. A release that rewords a
+# diagnostic makes the site wrong without anyone touching the site, so this runs on a
+# schedule as well as on every push.
+#
+# WHY THE RELEASE and not the compiler's main branch: a reader installs the release with
+# the one-line installer the page shows, and that is what this job does. A red run means
+# the site and the newest release disagree -- fix the page, or say on it which version
+# the example needs.
+#
+# --release-must-match also fails a page whose <meta name="zebra-release"> names a
+# release other than the one installed, so the status section cannot quietly go stale.
+name: Check site examples
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the latest Zebra release (the installer the page shows)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/torial/zebra-language/main/install/install.sh | sh
+          echo "$HOME/.zebra/current" >> "$GITHUB_PATH"
+
+      - name: Which compiler
+        run: zebra --version
+
+      - name: Check every example
+        run: python -I tools/check_examples.py --release-must-match --zebra "$(command -v zebra)" --python "$(command -v python)"
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the latest Zebra release (the installer the page shows)
+        shell: pwsh
+        run: |
+          irm https://raw.githubusercontent.com/torial/zebra-language/main/install/install.ps1 | iex
+          "$env:USERPROFILE\.zebra\current" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Which compiler
+        shell: pwsh
+        run: zebra --version
+
+      - name: Check every example
+        shell: pwsh
+        run: python -I tools/check_examples.py --release-must-match --zebra (Get-Command zebra).Source --python (Get-Command python).Source
