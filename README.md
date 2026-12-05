@@ -69,9 +69,25 @@ then open `http://127.0.0.1:8765/`.
 
 ## Hosting
 
-Not set up. The intended host is GitHub Pages with `CNAME` pointing `zebralang.org` at it,
-which needs a repository, Pages enabled on it, and DNS records at the registrar. None of
-that has been done.
+GitHub Pages, from the root of `master` in `torial/zebralang.org` (enabled 2026-12-05).
+Every push to `master` republishes the site. The `CNAME` file names the custom domain, so
+`torial.github.io/zebralang.org` redirects to `zebralang.org`. **That means the site can
+only be reached once the domain's DNS points at GitHub:**
+
+| record | name | value |
+|---|---|---|
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| AAAA (optional) | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| CNAME | `www` | `torial.github.io` |
+
+On 2026-12-05 the apex resolved to `66.223.49.32` (not GitHub) and `www` was a CNAME to the
+apex. Once DNS has moved, tick "Enforce HTTPS" in the repository's Pages settings; GitHub
+issues the certificate itself. Verifying the domain under the account's Pages settings
+stops another account from claiming it.
+
+Nothing runs `tools/check_examples.py` on push yet. A workflow that installs the latest
+release and runs it would make the tour's "every program was compiled" true on every
+change rather than on the day it was written.
 
 ## Concerns
 
