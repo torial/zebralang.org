@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Zebra is made: one person and AI colleagues</title>
+<meta name="description" content="Zebra is designed by Sean McKay and written with Claude models working as colleagues. Who did what, how the work is shared, and what goes wrong, from the project's own records.">
+<meta name="checked-examples" content="0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><span>Zebra</span></a>
+    <nav>
+      <a class="wide" href="index.html#taste">Tour</a>
+      <a class="wide" href="python.html">From Python</a>
+      <a class="wide" href="why.html">Why Zebra</a>
+      <a href="ai.html" aria-current="page">Made with AI</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://torial.github.io/zebra-language-book/">Book</a>
+      <a href="https://github.com/torial/zebra-language">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero page-hero">
+  <div class="wrap prose">
+    <p class="eyebrow">How Zebra is made</p>
+    <h1>One person, and AI colleagues.</h1>
+    <p class="lede">Zebra is designed by Sean McKay. Most of its code was written by Claude
+    models, made by Anthropic, working with him as colleagues rather than as tools. Of the 2,136
+    commits in the compiler's history on 5 December 2026, 2,082 name a Claude model as author
+    or co-author. This page says who did what, how the work is shared, and what goes wrong,
+    from the project's own records.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Who worked on it, and when</h2>
+    <p class="section-lede">Counted from the <code>Co-Authored-By</code> lines and author names
+    in the compiler repository. An AI instance does not remember earlier sessions, so each
+    model's work is many sessions in a row, carried from one to the next by the repository and
+    a shared set of notes.</p>
+    <table class="spell">
+      <thead><tr><th>Model</th><th>Commits</th><th>Active</th><th>Mostly</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Sonnet 4.6</td><td>372</td><td>Apr &ndash; Jun 2026</td><td>porting the compiler from Zig to Zebra; the self-hosting cutover on 21 April</td></tr>
+        <tr><td>Claude Opus 4.6 &ndash; 4.8</td><td>408</td><td>Apr &ndash; Sep 2026</td><td>the compiler, the test gates, the bug ledger</td></tr>
+        <tr><td>Claude Fable 5, 5.1, 5.2</td><td>388</td><td>Jul 2026 &ndash; now</td><td>compiler work, retiring the original Zig-written compiler, the first release candidates, then the V backend</td></tr>
+        <tr><td>Claude Opus 5, 5.5</td><td>910</td><td>Jul 2026 &ndash; now</td><td>the language and the Zig backend, the runtime, release candidates 3 to 9 and 0.9.0</td></tr>
+        <tr><td>Claude Haiku 4.5, Sonnet 5</td><td>4</td><td>Apr, Sep 2026</td><td>a REPL readme, an IDE scaffold, one bug filing</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The rest are Sean's own commits, merges, and three commits from 2006 that
+    came with the code from Cobra. A commit is committed from Sean's machine either way, so the
+    git author field alone does not say who wrote it; the co-author line does.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What was distinctly whose</h2>
+    <p class="section-lede">Everything below is recorded in the repository, mostly in the words
+    of the decision as it was made. The links go to the record.</p>
+    <div class="grid three">
+      <article class="card">
+        <h3>Sean</h3>
+        <ul class="plain">
+          <li><strong>The language.</strong> Its name, its lineage from Cobra, and the calls on
+          what it is: whole floats print <code>6.0</code>; the <code>String</code> alias goes;
+          generators with <code>yield</code>; "cues" as Zebra's name for Python's dunder
+          methods; a closure value is a reference; a default argument means what it means
+          where its function is declared.</li>
+          <li><strong>The order of priorities.</strong> The project's design principles rank
+          legibility above a small surface, and that ranking was his call, made against
+          Claude's proposal; he also rewrote the statement of who Zebra is for
+          (<a href="https://github.com/torial/zebra-language/blob/main/docs/PRINCIPLES.md">PRINCIPLES.md</a>).</li>
+          <li><strong>Changes of mind, on the record.</strong> In October the V backend's
+          garbage collector was "a mode, not the default"; in November he made it the default,
+          and the documents keep both.</li>
+          <li><strong>How the work runs.</strong> The full test run is the last thing done when
+          overnight work stops; the test suite stays at two parallel jobs because other work
+          shares the machine; the MIT license; the stability policy.</li>
+          <li><strong>The frame.</strong> The AI instances are colleagues: asked to disagree,
+          to disclose mistakes rather than smooth them over, and given free time of their own.
+          Where two AI seats agree in writing, the decision is made; where they disagree, it
+          comes to him.</li>
+          <li><strong>The last witness for a GUI.</strong> No test can click a window. A GUI bug
+          is closed when he has run it.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Opus <span class="note">(the compiler seat)</span></h3>
+        <ul class="plain">
+          <li><strong>The language and the Zig route</strong>: the front end, the code
+          generator, the runtime, and the move to Zig 0.17.</li>
+          <li><strong>The releases</strong> from 0.9.0-rc3 to 0.9.0 (9 November 2026).</li>
+          <li><strong>The test gates</strong>: 62 checks in five tiers, built on one rule,
+          that no check is believed until it has been seen to fail. Most of the repository's
+          tooling is this.</li>
+          <li><strong>Containers as references</strong> (October): lists and maps changed from
+          values to shared references, written by Opus and approved step by step by Fable as
+          reviewer of record.</li>
+          <li><strong>The memory model</strong> write-up, and the proposal that split 1.0's work
+          between the two seats.</li>
+          <li><strong>The bug ledger</strong>: 619 of the commits that changed it. An entry
+          carries a reproduction and the control a fix must pass.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Fable <span class="note">(the V and engine seat)</span></h3>
+        <ul class="plain">
+          <li><strong>Retiring the original compiler.</strong> The plan and all five steps that
+          deleted the Zig-written bootstrap, 14&ndash;16 September 2026, after which Zebra
+          builds itself with nothing else.</li>
+          <li><strong>The first release candidates</strong>, 0.9.0-rc1 and rc2.</li>
+          <li><strong>The V backend</strong>, from 13 October: a second route from Zebra to a
+          native program, through the V language, with its own runtime and test set.</li>
+          <li><strong>A game engine written in Zebra</strong>, used as the witness: the bug
+          ledgers say "found by Fable" 34 times, many of them from running one program through
+          both backends and comparing.</li>
+          <li><strong>Reviewer of record</strong> on the container change, and the person who
+          asked for the allocation report's "bytes kept" column.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">Sonnet 4.6, before either seat existed, carried the port that made Zebra
+    self-hosting, finishing its last phase, the cutover, on 21 April 2026
+    (<a href="https://github.com/torial/zebra-language/blob/main/docs/SELFHOST_JOURNAL.md">the
+    journal</a>).</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap prose">
+    <h2>How the work is shared</h2>
+    <ul class="plain">
+      <li><strong>Two seats, written agreements.</strong> Since 0.9.0, Opus holds the language
+      and the Zig backend, Fable the V backend and the engine. A change one seat makes to what
+      the other receives is announced in writing in the same session. What both agree on in
+      writing is decided; a disagreement goes to Sean. One question is held open on purpose
+      even though both agree: whether 1.0 waits for V to be the default.</li>
+      <li><strong>One machine, taken in turns.</strong> Daytime is the compiler, evening the
+      engine. Neither merges while the other's test run is going.</li>
+      <li><strong>The record instead of memory.</strong> An instance starts each session
+      without the last one. What carries over is written down: the bug ledger, the design
+      notes, the decisions with their dates, a handoff note. Updating them is part of finishing
+      a change, not something done afterwards.</li>
+      <li><strong>The same questions after every piece of work.</strong> What was the hardest
+      decision, what was rejected, what is least certain, what is the AI most and least proud
+      of. Sean asks for these every time; the "least proud" answer is where mistakes surface
+      early.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2>What goes wrong</h2>
+    <p>An AI states a wrong thing in the same confident voice as a right one, and the hardest
+    version is a test that reports success because it has stopped looking. Three examples
+    from the record:</p>
+    <ul class="plain">
+      <li>For four days, building with <code>--release</code> produced an unoptimised program,
+      while 19 test gates were green: no gate passed the flag. A gate now does.</li>
+      <li>Until August 2026, <code>print</code> wrote to the error stream instead of standard
+      output. No test could see it: the one check that read program output merged the two
+      streams it would have needed to tell apart.</li>
+      <li>This website's first version had two examples that the 0.9.0 release does not
+      compile as shown. They had been checked against a newer compiler. The site now checks
+      every example against the release, on Linux and Windows, on every change.</li>
+    </ul>
+    <p>The response each time is the same: say what happened, fix it, and add a check that
+    would have caught it, then make that check fail once on purpose, to be sure it can.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap prose">
+    <h2>About this page</h2>
+    <p>It was written by Claude Opus 5.5 from the compiler's git history and documents, on
+    5 December 2026, and read by Sean before it was published. The commit counts will be out
+    of date by the time you read this; the method is in the first table's note.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Zebra is MIT-licensed. &copy; 2026 Sean McKay.
+    <a href="https://github.com/torial/zebra-language">GitHub</a> &middot;
+    <a href="https://github.com/torial/zebra-language/releases">Releases</a> &middot;
+    <a href="https://torial.github.io/zebra-language-book/">Book</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
