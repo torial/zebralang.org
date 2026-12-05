@@ -179,7 +179,7 @@ def main()
         and <code>for i, x in xs</code> gives the index first.</p>
 <pre class="code zbr" data-check="run" data-file="words.zbr"><code>def main()
     var words = ["zebra", "okapi", "quagga", "giraffe"]
-    var long = words.filter(def(w) = w.len &gt; 5).map(def(w) = w.upper())
+    var long: List(str) = words.filter(def(w) = w.len &gt; 5).map(def(w) = w.upper())
     print(long.join(", "))
     for i, w in words
         print("${i}: ${w}")</code></pre>

@@ -156,7 +156,9 @@ def check_one(tools, kind, name, want_rc, source, expected, work):
         got = out + err
         for line in norm_lines(expected):
             if line and line not in got:
-                return "diagnostic not printed: %r" % line
+                printed = [ln.strip() for ln in got.splitlines() if "error" in ln]
+                return "diagnostic not printed: %r; the compiler printed: %s" % (
+                    line, " | ".join(printed) or "(no error line)")
         return None
 
     if kind == "run":
