@@ -127,6 +127,14 @@ def compare(got, want):
     return None
 
 
+def first_error(err):
+    """The line that says why a build or run failed: the first `error`/`panic` line,
+    else the last stderr line. The last line alone is often a `note:`, which hides it."""
+    lines = [ln.strip() for ln in err.splitlines() if ln.strip()]
+    hit = next((ln for ln in lines if "error" in ln or "panic" in ln), None)
+    return hit or (lines[-1] if lines else "(no stderr)")
+
+
 TEST_LINE = re.compile(r"^(RUN: |PASS: |FAIL: |\d+ passed)")
 
 
@@ -167,16 +175,16 @@ def check_one(tools, kind, name, want_rc, source, expected, work):
                   for ln in err.splitlines() if " panic: " in ln or ln.startswith("panic: ")]
         got = norm_lines(out.rstrip("\n") + ("\n" + "\n".join(panics) if panics else ""))
         if rc != want_rc:
-            tail = (err.strip().splitlines() or ["(no stderr)"])[-1]
-            return "exit code %d, page says %d; last stderr line: %s" % (rc, want_rc, tail)
+            tail = first_error(err)
+            return "exit code %d, page says %d; stderr says: %s" % (rc, want_rc, tail)
         return compare(got, norm_lines(expected))
 
     if kind == "test":
         rc, out, err = run([zebra, "test", name], d)
         got = [ln.rstrip() for ln in (out + "\n" + err).splitlines() if TEST_LINE.match(ln)]
         if rc != want_rc:
-            tail = (err.strip().splitlines() or ["(no stderr)"])[-1]
-            return "exit code %d, page says %d; last stderr line: %s" % (rc, want_rc, tail)
+            tail = first_error(err)
+            return "exit code %d, page says %d; stderr says: %s" % (rc, want_rc, tail)
         if not got:
             return "zebra test printed no RUN/PASS/FAIL lines"
         want = [ln for ln in norm_lines(expected) if ln]
@@ -187,8 +195,8 @@ def check_one(tools, kind, name, want_rc, source, expected, work):
             return "no Python to run it with (pass --python PATH)"
         rc, out, err = run([python, "-I", name], d)
         if rc != want_rc:
-            tail = (err.strip().splitlines() or ["(no stderr)"])[-1]
-            return "python exit code %d, page says %d; last stderr line: %s" % (rc, want_rc, tail)
+            tail = first_error(err)
+            return "python exit code %d, page says %d; stderr says: %s" % (rc, want_rc, tail)
         return compare(norm_lines(out), norm_lines(expected))
 
     return "unknown data-check kind %r" % kind
