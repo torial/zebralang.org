@@ -77,8 +77,9 @@ panic: require failed at account.zbr:16: in 'withdraw'</pre>
 <section id="taste" class="band">
   <div class="wrap">
     <h2>A short tour</h2>
-    <p class="section-lede">Every program on this page is compiled by a script before the page is
-    published, and its output is compared with what is shown here.</p>
+    <p class="section-lede">Every program on this page was compiled by a script and its output
+    compared with what is shown here. The compiler's own progress lines, which it prints on
+    stderr, are left out.</p>
 
     <div class="grid two">
       <article class="card">
@@ -345,8 +346,8 @@ zig build</code></pre>
 <pre class="out" data-out="hello.zbr">hello, zebra</pre>
       </div>
     </div>
-    <p><code>zebra hello.zbr</code> compiles and runs. <code>zebra --emit-exe=hello hello.zbr</code>
-    keeps the executable instead, and <code>zebra -c hello.zbr</code> checks without building.</p>
+    <p><code>zebra hello.zbr</code> compiles and runs, printing a few progress lines of its own
+    first. <code>zebra -c hello.zbr</code> checks the program without building it.</p>
   </div>
 </section>
 

@@ -75,10 +75,15 @@ that has been done.
 
 ## Concerns
 
-- **The examples were verified against a development compiler.** `zebra 1.0.0-dev` built
-  from `main`; the page says 0.9.0. A diagnostic reworded since 0.9.0 would make a `reject`
-  example wrong for anyone who installs the release. Run the checker against a 0.9.0 binary
-  before the page goes live.
+- **The examples were run against a development compiler, not 0.9.0.** `zebra 1.0.0-dev`
+  built from `main`; the page says 0.9.0. The 0.9.0 tag's source (`v0.9.0_zig0.17`) was then
+  searched for everything the page quotes or names: all four diagnostic texts, the
+  `require failed at <file>:<line>:` panic, `--check-full`, `--turbo`, `tryInt`,
+  `catch |e| e.message`, `zebra up`, the install one-liners, and `examples/counter.zbr`
+  (identical) are present. `--emit-exe` was not -- it arrived after 0.9.0 -- and was taken
+  off the page. What a search cannot confirm is the line:column of each diagnostic and the
+  exit codes; only running the checker against a 0.9.0 binary does. Do that before the
+  page goes live.
 - **The status section is dated.** The version, the release month and the test-run counts
   are 0.9.0's and must be edited by hand at the next release. Nothing checks them.
 - **The install commands are not tested here.** They are copied from the compiler repo's
