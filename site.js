@@ -74,6 +74,95 @@
     el.innerHTML = highlight(el.textContent);
   });
 
+  // ---- Python, for the side-by-side pairs on the From Python page, in the same colours.
+  // `self` and the common builtins are coloured as keywords, as Zebra's `this` and `print` are.
+  var PY_KEYWORDS = new Set((
+    "False None True and as assert async await break class continue def del elif else except " +
+    "finally for from global if import in is lambda nonlocal not or pass raise return try while " +
+    "with yield self print len range int str float bool list dict set tuple sorted sum min max " +
+    "abs enumerate zip isinstance super"
+  ).split(" "));
+
+  function pyPlain(text) {
+    return text.replace(/[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|[^A-Za-z_\d]+/g, function (t) {
+      if (/^\d/.test(t)) return span("num", t);
+      if (PY_KEYWORDS.has(t)) return span("kw", t);
+      if (/^[A-Z]/.test(t)) return span("type", t);
+      return esc(t);
+    });
+  }
+
+  // Where a string literal that opens at `i` (after its prefix) closes: past its last quote.
+  function pyStringEnd(src, i, q) {
+    var n = src.length, j = i + q.length;
+    while (j < n) {
+      if (src[j] === "\\") { j += 2; continue; }
+      if (q.length === 1 && src[j] === "\n") return j;
+      if (src.substr(j, q.length) === q) return j + q.length;
+      j++;
+    }
+    return n;
+  }
+
+  // An f-string: {expr} is code (it may hold strings of its own), {{ and }} are text.
+  function pyFString(text, bodyStart, bodyEnd) {
+    var out = span("str", text.slice(0, bodyStart)), i = bodyStart, s = bodyStart;
+    while (i < bodyEnd) {
+      var c = text[i];
+      if ((c === "{" || c === "}") && text[i + 1] === c) { i += 2; continue; }
+      if (c !== "{") { i++; continue; }
+      out += span("str", text.slice(s, i + 1));
+      var depth = 1, j = i + 1;
+      while (j < bodyEnd && depth > 0) {
+        var d = text[j];
+        if (d === "'" || d === '"') { j = pyStringEnd(text, j, d); continue; }
+        if (d === "{" || d === "(" || d === "[") depth++;
+        else if (d === "}" || d === ")" || d === "]") depth--;
+        if (depth > 0) j++;
+      }
+      out += pyHighlight(text.slice(i + 1, j));
+      if (j < bodyEnd) out += span("str", "}");
+      i = s = j + 1;
+    }
+    return out + span("str", text.slice(Math.min(s, text.length)));
+  }
+
+  function pyHighlight(src) {
+    var out = "", i = 0, n = src.length, start = 0;
+    function flush(to) { if (to > start) out += pyPlain(src.slice(start, to)); }
+    while (i < n) {
+      var c = src[i];
+      var lit = (i === 0 || !/[A-Za-z0-9_]/.test(src[i - 1])) &&
+        /^([rRbBuUfF]{0,2})("""|'''|"|')/.exec(src.slice(i, i + 5));
+      if (c === "#") {
+        flush(i);
+        var e = src.indexOf("\n", i);
+        if (e < 0) e = n;
+        out += span("com", src.slice(i, e));
+        i = start = e;
+      } else if (lit) {
+        flush(i);
+        var q = lit[2], body = i + lit[1].length, end = pyStringEnd(src, body, q);
+        var text = src.slice(i, end);
+        if (/[fF]/.test(lit[1])) {
+          var closeLen = (end > body + q.length && src.substr(end - q.length, q.length) === q) ? q.length : 0;
+          out += pyFString(text, lit[1].length + q.length, text.length - closeLen);
+        } else {
+          out += span("str", text);
+        }
+        i = start = end;
+      } else {
+        i++;
+      }
+    }
+    flush(n);
+    return out;
+  }
+
+  document.querySelectorAll("pre.py > code").forEach(function (el) {
+    el.innerHTML = pyHighlight(el.textContent);
+  });
+
   // Install tabs.
   var tabs = document.querySelectorAll(".tabs [role=tab]");
   tabs.forEach(function (tab) {
