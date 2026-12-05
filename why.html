@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Zebra?</title>
+<meta name="description" content="What Zebra is for, what it is not, and where it comes from: Cobra, Eiffel, Python and Zig.">
+<meta name="checked-examples" content="0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><span>Zebra</span></a>
+    <nav>
+      <a class="wide" href="index.html#taste">Tour</a>
+      <a class="wide" href="python.html">From Python</a>
+      <a href="why.html" aria-current="page">Why Zebra</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://torial.github.io/zebra-language-book/">Book</a>
+      <a class="wide" href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">Reference</a>
+      <a href="https://github.com/torial/zebra-language">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero page-hero">
+  <div class="wrap prose">
+    <p class="eyebrow">Why Zebra?</p>
+    <h1>A program should say what it assumes.</h1>
+    <p class="lede">Most bugs are an assumption nobody wrote down: this list is never empty,
+    this user always exists, this call never fails. Zebra gives each of those a place in the
+    program where the compiler, or the running program, holds you to it.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap prose">
+    <h2>What it is for</h2>
+    <ul class="plain">
+      <li><strong>What a function needs and what it promises</strong> are written as
+      <code>require</code> and <code>ensure</code>, and what is always true of a class as
+      <code>invariant</code>. They are checked every time the code runs, release builds
+      included; only <code>--turbo</code> removes them.</li>
+      <li><strong>A value that may be missing says so in its type</strong>:
+      <code>str?</code> may be nil and <code>str</code> may not, and the compiler will not let
+      you read through the first until you have handled nil.</li>
+      <li><strong>A union lists every case it can be</strong>, and a <code>branch</code> over
+      it must handle each one. Add a case and every place that forgot it stops compiling.</li>
+      <li><strong>A function that can fail says <code>throws</code></strong>, and each call
+      either passes the error on with <code>?</code> or handles it with
+      <code>catch</code>.</li>
+      <li><strong>Tests live in the file they test</strong>, and <code>zebra test</code> runs
+      them.</li>
+    </ul>
+    <p>All of this sits inside a syntax shaped like Python's, because the checks should not cost
+    the program its readability. Programs compile ahead of time to native executables.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2>What it is not</h2>
+    <ul class="plain">
+      <li><strong>Not a scripting language.</strong> A program is compiled before it runs;
+      <code>zebra file.zbr</code> compiles and runs in one step, but there is no
+      interpreter.</li>
+      <li><strong>No class inheritance.</strong> Shared code comes from mixins
+      (<code>class Dog adds Barking</code>) and polymorphism from interfaces
+      (<code>class Dog implements Animal</code>).</li>
+      <li><strong>Not finished.</strong> Zebra is before 1.0, so the language can still change,
+      and each change is listed in the
+      <a href="https://github.com/torial/zebra-language/blob/main/CHANGELOG.md">changelog</a>.
+      Open bugs are public, in
+      <a href="https://github.com/torial/zebra-language/blob/main/BUGS.md">BUGS.md</a>.</li>
+      <li><strong>Not a claim about speed.</strong> Zebra has not been benchmarked against
+      other languages, so this site does not say how fast it is.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap prose">
+    <h2>Where it comes from</h2>
+    <p><strong>Cobra.</strong> <a href="http://cobra-language.com/">Cobra</a>, created by Chuck
+    Esterbrook from about 2005, was a language for .NET that put Python's syntax together with
+    contracts, nil tracking and tests written beside the code. Zebra began around the start of 2026 as a
+    Zig backend inside the Cobra repository and became its own project in April 2026. It keeps
+    Cobra's surface (indentation, <code>def</code>, <code>var</code>, contracts) and its
+    concern with quality, but not its type system, runtime or library. The name is Zig and
+    Cobra put together.</p>
+    <p><strong>Eiffel.</strong> <code>require</code>, <code>ensure</code>,
+    <code>invariant</code> and <code>old</code> are Design by Contract, from Bertrand Meyer's
+    Eiffel.</p>
+    <p><strong>Python.</strong> The shape of the syntax: indentation for blocks, no semicolons,
+    <code>for x in xs</code>. The <a href="python.html">Python page</a> lists where Zebra
+    differs.</p>
+    <p><strong>Zig.</strong> The compiler emits Zig, and Zig's toolchain turns it into an
+    executable. The toolchain ships inside each release, so there is nothing else to install.
+    A second backend, through V, is in progress.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2>Built with itself</h2>
+    <p>The Zebra compiler is written in Zebra. The first compiler was written in Zig; once the
+    Zebra version could do everything it did, the Zig one was retired, in September 2026. The
+    test suite compiles the compiler with itself twice and requires the two results to be
+    identical, byte for byte. The <a href="https://github.com/torial/zebra-ide">IDE</a> and
+    the <a href="https://github.com/torial/zebra-taocp">TAOCP exercises</a> are written in
+    Zebra too.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap prose">
+    <h2>Acknowledgements</h2>
+    <ul class="plain">
+      <li>Chuck Esterbrook and the contributors to <a href="http://cobra-language.com/">Cobra</a>,
+      which Zebra grew out of.</li>
+      <li>Bertrand Meyer, for Eiffel and Design by Contract.</li>
+      <li>The <a href="https://ziglang.org/">Zig</a> project, whose toolchain builds every
+      Zebra program.</li>
+      <li><a href="https://github.com/libui-ng/libui-ng">libui-ng</a>, for native GUI widgets;
+      <a href="https://www.sqlite.org/">SQLite</a>, which ships inside Zebra; and
+      <a href="https://www.scintilla.org/">Scintilla</a>, the editor component in zebra-ide.</li>
+      <li>Donald Knuth, whose <cite>The Art of Computer Programming</cite> supplies the
+      exercises in zebra-taocp.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Zebra is MIT-licensed. &copy; 2026 Sean McKay.
+    <a href="https://github.com/torial/zebra-language">GitHub</a> &middot;
+    <a href="https://github.com/torial/zebra-language/releases">Releases</a> &middot;
+    <a href="https://torial.github.io/zebra-language-book/">Book</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

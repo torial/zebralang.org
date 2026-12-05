@@ -168,6 +168,33 @@ pre.cmd::before { content: "$ "; color: var(--tok-com); }
 .tok-com { color: var(--tok-com); font-style: italic; }
 .tok-type { color: var(--tok-type); }
 
+/* ---- other pages ---- */
+
+nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.page-hero { padding-bottom: 40px; }
+.page-hero .lede { max-width: 44em; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.pair > div { min-width: 0; }
+.lang { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); margin: 0 0 6px;
+        text-transform: uppercase; letter-spacing: 0.05em; }
+.pair-title { margin-top: 44px; }
+.pair-title:first-of-type { margin-top: 8px; }
+.pair-note { color: var(--ink-soft); max-width: 48em; margin: 0 0 14px; }
+h3.spaced { margin-top: 40px; }
+ul.plain { max-width: 50em; padding-left: 1.2em; }
+ul.plain li { margin: 0 0 10px; }
+table.spell { border-collapse: collapse; width: 100%; max-width: 50em; margin: 12px 0 16px; }
+table.spell th, table.spell td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line);
+                                 vertical-align: top; }
+table.spell th { font-size: 0.9rem; color: var(--ink-soft); }
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.features h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+.features ul { margin: 0; padding-left: 1.1em; }
+.features li { margin: 0 0 8px; }
+.prose { max-width: 44em; }
+.prose h2 { margin-top: 8px; }
+.prose p, .prose li { margin: 0 0 14px; }
+
 /* ---- status facts ---- */
 
 .facts { display: grid; grid-template-columns: 180px 1fr; gap: 14px 28px; margin: 24px 0 0; max-width: 60em; }
@@ -194,10 +221,12 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
 @media (max-width: 900px) {
   .hero-grid, .split, .split.even { grid-template-columns: 1fr; gap: 28px; }
   .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr 1fr; }
   .facts { grid-template-columns: 1fr; gap: 4px; }
   .facts dd { margin-bottom: 12px; }
   nav { gap: 14px; }
-  nav a:nth-child(1), nav a:nth-child(2) { display: none; }
+  nav a.wide { display: none; }
+  .pair { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

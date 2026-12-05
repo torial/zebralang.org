@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zebra for Python programmers</title>
+<meta name="description" content="Python programs and the Zebra programs that print the same thing, side by side, with the habits that carry over and the ones that do not.">
+<meta name="checked-examples" content="17">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><span>Zebra</span></a>
+    <nav>
+      <a class="wide" href="index.html#taste">Tour</a>
+      <a href="python.html" aria-current="page">From Python</a>
+      <a class="wide" href="why.html">Why Zebra</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://torial.github.io/zebra-language-book/">Book</a>
+      <a class="wide" href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">Reference</a>
+      <a href="https://github.com/torial/zebra-language">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Zebra for Python programmers</p>
+    <h1>Python's shape, with the checks moved to compile time.</h1>
+    <p class="lede">If you write Python, most of Zebra will read as familiar: indentation instead
+    of braces, <code>def</code>, <code>for x in xs</code>, strings that interpolate. What changes
+    is that types are declared, the program is compiled before it runs, and the compiler refuses
+    a class of mistakes Python finds only when the line executes.</p>
+    <p class="note">Each pair below is checked by a script: the Python program is run with
+    Python 3, the Zebra program with the latest Zebra release, and both must print the output
+    shown under them.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The same program, twice</h2>
+
+    <h3 class="pair-title">Functions, defaults and interpolation</h3>
+    <p class="pair-note">Parameters carry types. A default comes after the type, and a call names
+    an argument with a colon. Every string interpolates with <code>${...}</code>; there is no
+    <code>f</code> prefix. <code>0..n</code> counts from 0 up to, not including, n, like
+    <code>range(n)</code>.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="greet.py" data-expect="greet.zbr"><code>def greet(name, times=1):
+    for i in range(times):
+        print(f"hello, {name} #{i}")
+
+greet("ada")
+greet("alan", times=2)</code></pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="greet.zbr"><code>def greet(name: str, times: int = 1)
+    for i in 0..times
+        print("hello, ${name} #${i}")
+
+def main()
+    greet("ada")
+    greet("alan", times: 2)</code></pre></div>
+    </div>
+    <div class="out-label">both print</div>
+<pre class="out" data-out="greet.zbr">hello, ada #0
+hello, alan #0
+hello, alan #1</pre>
+
+    <h3 class="pair-title">Classes</h3>
+    <p class="pair-note">Fields are declared with their types. The constructor is
+    <code>cue init</code>, and there is no <code>self</code> parameter: inside a method a field
+    is just its name.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="counter.py" data-expect="counter.zbr"><code>class Counter:
+    def __init__(self, start=0):
+        self.count = start
+
+    def bump(self):
+        self.count += 1
+        return self.count
+
+c = Counter(10)
+c.bump()
+print(c.bump())
+print(Counter().bump())</code></pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="counter.zbr"><code>class Counter
+    var count: int
+
+    cue init(start: int = 0)
+        count = start
+
+    def bump(): int
+        count += 1
+        return count
+
+def main()
+    var c = Counter(10)
+    c.bump()
+    print(c.bump())
+    print(Counter().bump())</code></pre></div>
+    </div>
+    <div class="out-label">both print</div>
+<pre class="out" data-out="counter.zbr">12
+1</pre>
+
+    <h3 class="pair-title">Dictionaries and None</h3>
+    <p class="pair-note">A dict literal builds a <code>HashMap</code>. Its <code>get</code>
+    returns an optional, <code>int?</code>, which the compiler will not let you use as an
+    <code>int</code> until you have handled nil: here with <code>orelse</code>, or by comparing
+    with <code>nil</code>.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="ages.py" data-expect="ages.zbr"><code>ages = {"ada": 36, "alan": 41}
+print(ages.get("ada", 0))
+print(ages.get("grace", 0))
+age = ages.get("grace")
+if age is None:
+    print("grace: unknown")</code></pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="ages.zbr"><code>def main()
+    var ages = {"ada": 36, "alan": 41}
+    print(ages.get("ada") orelse 0)
+    print(ages.get("grace") orelse 0)
+    var age = ages.get("grace")
+    if age == nil
+        print("grace: unknown")</code></pre></div>
+    </div>
+    <div class="out-label">both print</div>
+<pre class="out" data-out="ages.zbr">36
+0
+grace: unknown</pre>
+
+    <h3 class="pair-title">Comprehensions</h3>
+    <p class="pair-note">There are no comprehensions; lists have <code>filter</code> and
+    <code>map</code>, and a lambda is <code>def(x) = expr</code>. Annotating the results with
+    their type keeps this program compiling on 0.9.0, which does not infer them.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="evens.py" data-expect="evens.zbr"><code>nums = [1, 2, 3, 4, 5, 6]
+squares = [n * n for n in nums if n % 2 == 0]
+print(squares)
+print(len(squares))</code></pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="evens.zbr"><code>def main()
+    var nums = [1, 2, 3, 4, 5, 6]
+    var evens: List(int) = nums.filter(def(n) = n % 2 == 0)
+    var squares: List(int) = evens.map(def(n) = n * n)
+    print(squares)
+    print(squares.len)</code></pre></div>
+    </div>
+    <div class="out-label">both print</div>
+<pre class="out" data-out="evens.zbr">[4, 16, 36]
+3</pre>
+
+    <h3 class="pair-title">Conditions</h3>
+    <p class="pair-note"><code>elif</code> is <code>else if</code>, block headers have no
+    colon, <code>len(w)</code> is <code>w.len</code>, and the conditional expression is the call
+    form <code>if(c, a, b)</code>.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="habits.py" data-expect="habits.zbr"><code>for w in ["a", "bb", "ccc"]:
+    if len(w) == 1:
+        size = "short"
+    elif len(w) == 2:
+        size = "medium"
+    else:
+        size = "long"
+    print(f"{w} {size} {'even' if len(w) % 2 == 0 else 'odd'}")</code></pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="habits.zbr"><code>def main()
+    for w in ["a", "bb", "ccc"]
+        var size = "long"
+        if w.len == 1
+            size = "short"
+        else if w.len == 2
+            size = "medium"
+        print("${w} ${size} ${if(w.len % 2 == 0, "even", "odd")}")</code></pre></div>
+    </div>
+    <div class="out-label">both print</div>
+<pre class="out" data-out="habits.zbr">a short odd
+bb medium even
+ccc long odd</pre>
+
+    <h3 class="pair-title">Exceptions</h3>
+    <p class="pair-note">A function that can fail says <code>throws</code> in its signature.
+    At the call, <code>?</code> passes the error on and <code>catch</code> replaces it with a
+    value; <code>catch |e|</code> names it. Leaving both off is a compile error, so a call that
+    can fail is visible where it is made.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="errs.py" data-expect="errs.zbr"><code>def parse_age(s):
+    if not s.lstrip("-").isdigit():
+        raise ValueError(f"not a number: {s}")
+    n = int(s)
+    if n &lt; 0:
+        raise ValueError(f"negative: {n}")
+    return n
+
+print(parse_age("42"))
+try:
+    a = parse_age("-3")
+except ValueError:
+    a = -1
+print(a)
+try:
+    msg = parse_age("x")
+except ValueError as e:
+    msg = len(str(e))
+print(msg)</code></pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="errs.zbr"><code>def parseAge(s: str): int throws
+    var n = s.tryInt()
+    if n == nil
+        raise "not a number: ${s}"
+    if n &lt; 0
+        raise "negative: ${n}"
+    return n
+
+def main()
+    print(parseAge("42")?)
+    var a = parseAge("-3") catch -1
+    print(a)
+    var msg = parseAge("x") catch |e| e.message.len
+    print(msg)</code></pre></div>
+    </div>
+    <div class="out-label">both print</div>
+<pre class="out" data-out="errs.zbr">42
+-1
+15</pre>
+  </div>
+</section>
+
+<section id="silent">
+  <div class="wrap">
+    <h2>Same code, different answer</h2>
+    <p class="section-lede">These are the ones to know: the two programs look alike, both
+    compile without a warning, and they print different things.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="silent.py"><code>print(-7 // 2)
+print(-7 % 2)
+print(7 // 2)
+print(7 / 2)
+print("zebra"[0])</code></pre>
+<pre class="out" data-out="silent.py">-4
+1
+3
+3.5
+z</pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="silent.zbr"><code>def main()
+    print(-7 / 2)
+    print(-7 % 2)
+    print(7 / 2)
+    print(7 / 2.0)
+    print("zebra"[0])</code></pre>
+<pre class="out" data-out="silent.zbr">-3
+-1
+3
+3.5
+122</pre></div>
+    </div>
+    <ul class="plain">
+      <li><strong>Division truncates toward zero</strong>, as in C, Go and Java; Python's
+      <code>//</code> rounds toward negative infinity. <code>/</code> on two integers is integer
+      division; make one side a float for a fractional result.</li>
+      <li><strong>The remainder takes the sign of the left operand</strong>, so that
+      <code>(a / b) * b + a % b == a</code> holds with Zebra's division.</li>
+      <li><strong>Indexing a string gives a byte</strong>, not a one-character string: 122 is
+      <code>z</code>. Use <code>.chars()</code> to walk characters; on text that is not ASCII,
+      a byte is part of a character.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Habits the compiler catches</h2>
+    <p class="section-lede">Where a Python spelling does not carry over, the error says what to
+    write instead.</p>
+    <div class="grid three">
+      <div class="card tight">
+<pre class="code zbr" data-check="reject" data-file="py_rettype.zbr"><code>def double(n: int) -&gt; int
+    return n * 2
+
+def main()
+    print(double(4))</code></pre>
+<pre class="out err" data-out="py_rettype.zbr">py_rettype.zbr:1:20: error: the return type is written with a colon, `def f(x: int): int`, not `-&gt;` (QUICKSTART §1.5)</pre>
+      </div>
+      <div class="card tight">
+<pre class="code zbr" data-check="reject" data-file="py_colon.zbr"><code>def main()
+    var n = 3
+    if n &gt; 2:
+        print("big")</code></pre>
+<pre class="out err" data-out="py_colon.zbr">py_colon.zbr:3:13: error: a block header ends at the end of the line with no colon -- indent the body on the next line; `header: stmt` is the one-line form (QUICKSTART §1.5)</pre>
+      </div>
+      <div class="card tight">
+<pre class="code zbr" data-check="reject" data-file="py_fstr.zbr"><code>def main()
+    var name = "ada"
+    print(f"hi {name}")</code></pre>
+<pre class="out err" data-out="py_fstr.zbr">py_fstr.zbr:3:11: error: no `f"..."` prefix: every Zebra string interpolates -- write "n=${x}" (QUICKSTART §1.5)</pre>
+      </div>
+    </div>
+
+    <h3 class="spaced">Spellings that change</h3>
+    <table class="spell">
+      <thead><tr><th>Python</th><th>Zebra</th></tr></thead>
+      <tbody>
+        <tr><td><code>None</code>, <code>True</code>, <code>False</code></td><td><code>nil</code>, <code>true</code>, <code>false</code></td></tr>
+        <tr><td><code>len(xs)</code></td><td><code>xs.len</code></td></tr>
+        <tr><td><code>range(3)</code></td><td><code>0..3</code></td></tr>
+        <tr><td><code>elif</code></td><td><code>else if</code></td></tr>
+        <tr><td><code>a if c else b</code></td><td><code>if(c, a, b)</code></td></tr>
+        <tr><td><code>lambda x: x * 2</code></td><td><code>def(x) = x * 2</code></td></tr>
+        <tr><td><code>f"n={x}"</code></td><td><code>"n=${x}"</code></td></tr>
+        <tr><td><code>s[1:3]</code>, <code>s[::-1]</code></td><td><code>s[1..3]</code>, <code>s.reverse()</code></td></tr>
+        <tr><td><code>def f() -&gt; int:</code></td><td><code>def f(): int</code></td></tr>
+        <tr><td><code>class Dog(Animal):</code></td><td>no inheritance: <code>class Dog adds Barking</code> for shared code, <code>class Dog implements Animal</code> for an interface</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The full list, with the error each Python spelling produces, is section 1.5
+    of the <a href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">language
+    reference</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What Python does not have</h2>
+    <p class="section-lede">The reasons to switch are the checks: contracts on functions and
+    classes, nil tracked in the type, unions whose every case must be handled, errors visible at
+    the call, and tests in the same file as the code. The <a href="index.html#taste">tour</a>
+    shows each of them compiling, or refusing to.</p>
+    <p class="cta">
+      <a class="btn primary" href="index.html#install">Install</a>
+      <a class="btn" href="https://torial.github.io/zebra-language-book/">Read the book</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Zebra is MIT-licensed. &copy; 2026 Sean McKay.
+    <a href="https://github.com/torial/zebra-language">GitHub</a> &middot;
+    <a href="https://github.com/torial/zebra-language/releases">Releases</a> &middot;
+    <a href="https://torial.github.io/zebra-language-book/">Book</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

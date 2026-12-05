@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zebra: a readable language that keeps its promises</title>
 <meta name="description" content="Zebra is a programming language with contracts, nil tracking and exhaustive pattern matching, compiled to native executables by a compiler written in Zebra.">
-<meta name="checked-examples" content="12">
+<meta name="checked-examples" content="13">
 <meta name="zebra-release" content="0.9.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -16,10 +16,12 @@
   <div class="wrap top-row">
     <a class="brand" href="#"><img src="favicon.svg" alt="" width="28" height="28"><span>Zebra</span></a>
     <nav>
-      <a href="#taste">Tour</a>
+      <a class="wide" href="#taste">Tour</a>
+      <a href="python.html">From Python</a>
+      <a class="wide" href="why.html">Why Zebra</a>
       <a href="#install">Install</a>
       <a href="https://torial.github.io/zebra-language-book/">Book</a>
-      <a href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">Reference</a>
+      <a class="wide" href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">Reference</a>
       <a href="https://github.com/torial/zebra-language">GitHub</a>
     </nav>
   </div>
@@ -190,6 +192,93 @@ def main()
 2: quagga
 3: giraffe</pre>
       </article>
+
+      <article class="card">
+        <h3>Tests beside the code</h3>
+        <p>Any function whose name starts with <code>test_</code> is a test, in the same file as
+        the code it tests. <code>zebra test</code> runs them. The third test below is wrong on
+        purpose, to show what a failure prints: both sides of the comparison.</p>
+<pre class="code zbr" data-check="test" data-rc="1" data-file="slug.zbr"><code>def slug(title: str): str
+    return title.trim().lower().replace(" ", "-")
+
+def test_lowercases()
+    assert slug("Hello World") == "hello-world"
+
+def test_trims()
+    assert slug("  zebra  ") == "zebra"
+
+def test_keeps_digits()
+    assert slug("Rev 2") == "rev2"</code></pre>
+      </article>
+
+      <article class="card">
+        <div class="out-label">$ zebra test slug.zbr</div>
+<pre class="out" data-out="slug.zbr">RUN: test_lowercases
+PASS: test_lowercases
+RUN: test_trims
+PASS: test_trims
+RUN: test_keeps_digits
+FAIL: test_keeps_digits: assert failed at slug.zbr:11: left == right -- left: "rev-2", right: "rev2"
+
+2 passed, 1 failed</pre>
+        <p class="note">The run exits 1 when any test fails, so it can gate a build. A test can be
+        tagged and run on its own, and <code>zebra test --coverage</code> writes line coverage
+        for the run.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What is in the box</h2>
+    <p class="section-lede">Everything below is part of the 0.9.0 release. Each item is in the
+    <a href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">language reference</a>,
+    and the names are taken from the compiler's own list of what it accepts.</p>
+    <div class="features">
+      <div>
+        <h3>Checks</h3>
+        <ul>
+          <li>Contracts: <code>require</code>, <code>ensure</code>, <code>invariant</code>, <code>old</code></li>
+          <li>Nil in the type: <code>T?</code>, <code>orelse</code>, <code>!</code></li>
+          <li>Unions and an exhaustive <code>branch</code></li>
+          <li>Errors in the signature: <code>throws</code>, <code>?</code>, <code>catch</code></li>
+          <li>Constrained types: <code>type Port = int where ...</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Language</h3>
+        <ul>
+          <li>Classes, and structs as value types with <code>except</code> updates</li>
+          <li>Interfaces and mixins, in place of inheritance</li>
+          <li>Generics, with constraints</li>
+          <li>Lambdas and closures</li>
+          <li>Generators, with <code>yield</code></li>
+          <li>Modules (<code>use</code>) and namespaces</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Library</h3>
+        <ul>
+          <li>Files, paths, JSON, CSV, regular expressions</li>
+          <li>HTTP client and server, WebSockets, TCP and UDP</li>
+          <li>SQLite, built in</li>
+          <li>Threads, channels and a thread pool</li>
+          <li>Dates, hashing, cryptography, compression</li>
+          <li>Desktop GUIs, through libui-ng</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><code>zebra test</code>, with line coverage</li>
+          <li><code>zebra fmt</code>, <code>zebra repl</code></li>
+          <li><code>zebra build</code>, with build files written in Zebra</li>
+          <li><code>zebra debug</code> and a language server, for editors</li>
+          <li>An allocation report: <code>--census</code></li>
+          <li>Calling C: <code>extern</code></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -223,6 +312,8 @@ def main()
         zero, as in C, not toward negative infinity as in Python.</p>
       </div>
     </div>
+    <p><a href="python.html">Zebra for Python programmers</a> puts Python programs and their
+    Zebra versions side by side, both checked to print the same thing.</p>
   </div>
 </section>
 
