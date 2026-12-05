@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zebra: a readable language that keeps its promises</title>
+<meta name="description" content="Zebra is a programming language with contracts, nil tracking and exhaustive pattern matching, compiled to native executables by a compiler written in Zebra.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#"><img src="favicon.svg" alt="" width="28" height="28"><span>Zebra</span></a>
+    <nav>
+      <a href="#taste">Tour</a>
+      <a href="#install">Install</a>
+      <a href="https://torial.github.io/zebra-language-book/">Book</a>
+      <a href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">Reference</a>
+      <a href="https://github.com/torial/zebra-language">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Version 0.9.0 &middot; Windows, Linux, macOS</p>
+      <h1>A readable language that keeps its promises.</h1>
+      <p class="lede">Zebra reads like Python and checks like Eiffel. Contracts, nil tracking and
+      exhaustive pattern matching are part of the language, and the compiler that enforces them
+      is written in Zebra. Programs compile to native executables.</p>
+      <p class="cta">
+        <a class="btn primary" href="#install">Install</a>
+        <a class="btn" href="https://torial.github.io/zebra-language-book/">Read the book</a>
+      </p>
+    </div>
+    <figure class="card hero-card">
+      <figcaption>account.zbr</figcaption>
+<pre class="code zbr" data-check="run" data-file="account.zbr" data-rc="1"><code>class Account
+    var balance: int = 0
+
+    invariant
+        balance &gt;= 0
+
+    def deposit(amount: int)
+        require
+            amount &gt; 0
+        ensure
+            balance == old balance + amount
+        balance += amount
+
+    def withdraw(amount: int)
+        require
+            amount &lt;= balance
+        balance -= amount
+
+def main()
+    var acct = Account()
+    acct.deposit(100)
+    acct.withdraw(30)
+    print("balance: ${acct.balance}")
+    acct.withdraw(500)
+    print("not reached")</code></pre>
+      <div class="out-label">$ zebra account.zbr</div>
+<pre class="out" data-out="account.zbr">balance: 70
+panic: require failed at account.zbr:16: in 'withdraw'</pre>
+      <p class="note">The broken promise is named by file, line and method. Contracts stay on in
+      release builds; <code>--turbo</code> is the one switch that removes them.</p>
+    </figure>
+  </div>
+</section>
+
+<section id="taste" class="band">
+  <div class="wrap">
+    <h2>A short tour</h2>
+    <p class="section-lede">Every program on this page is compiled by a script before the page is
+    published, and its output is compared with what is shown here.</p>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>Nil is part of the type</h3>
+        <p>A <code>str?</code> may be nil; a <code>str</code> may not. Reading through a value that might
+        be nil is a compile error that tells you the three ways out.</p>
+<pre class="code zbr" data-check="reject" data-file="nil_bad.zbr"><code>def findUser(id: int): str?
+    if id == 1
+        return "ada"
+    return nil
+
+def main()
+    var name = findUser(2)
+    print(name.len)</code></pre>
+<pre class="out err" data-out="nil_bad.zbr">nil_bad.zbr:8:11: error: 'name' may be nil here, so `.len` cannot be read from it -- check it first (if x != nil ...), unwrap it (x!), or give a default (x orelse "")</pre>
+        <p>After a check, the compiler knows:</p>
+<pre class="code zbr" data-check="run" data-file="nil_good.zbr"><code>def findUser(id: int): str?
+    if id == 1
+        return "ada"
+    return nil
+
+def main()
+    var name = findUser(1)
+    if name != nil
+        print("hello, ${name}")
+    print(findUser(2) orelse "nobody")</code></pre>
+<pre class="out" data-out="nil_good.zbr">hello, ada
+nobody</pre>
+      </article>
+
+      <article class="card">
+        <h3>Unions you cannot forget a case of</h3>
+        <p>A <code>branch</code> over a union must handle every variant or say <code>else</code>. Add a
+        variant later and each <code>branch</code> that misses it stops compiling.</p>
+<pre class="code zbr" data-check="run" data-file="shapes.zbr"><code>struct Rect
+    var w: float
+    var h: float
+
+union Shape
+    circle: float
+    rect: Rect
+    point
+
+def area(s: Shape): float
+    branch s
+        on Shape.circle as r   return 3.14159 * r * r
+        on Shape.rect as b     return b.w * b.h
+        on Shape.point         return 0.0
+
+def main()
+    var shapes = [Shape.circle(1.0), Shape.rect(Rect(w: 2.0, h: 3.0)), Shape.point()]
+    for s in shapes
+        print(area(s))</code></pre>
+<pre class="out" data-out="shapes.zbr">3.14159
+6.0
+0.0</pre>
+      </article>
+
+      <article class="card">
+        <h3>Errors you can see at the call</h3>
+        <p>A function that can fail says <code>throws</code>. The caller either passes the error on with
+        <code>?</code> or handles it with <code>catch</code>; there is no third, silent option.</p>
+<pre class="code zbr" data-check="run" data-file="errors.zbr"><code>def parsePort(s: str): int throws
+    var n = s.tryInt()
+    if n == nil
+        raise "not a number: ${s}"
+    if n &lt; 1 or n &gt; 65535
+        raise "port out of range: ${n}"
+    return n
+
+def main()
+    print(parsePort("8080")?)
+    var fallback = parsePort("99999") catch 80
+    print(fallback)
+    var p = parsePort("http") catch |e| e.message.len
+    print(p)</code></pre>
+<pre class="out" data-out="errors.zbr">8080
+80
+18</pre>
+        <p>Leave the <code>?</code> off and the program does not compile:</p>
+<pre class="code zbr" data-check="reject" data-file="errors_bad.zbr"><code>def half(n: int): int throws
+    if n % 2 != 0
+        raise "odd: ${n}"
+    return n / 2
+
+def main()
+    var h = half(10)
+    print(h)</code></pre>
+<pre class="out err" data-out="errors_bad.zbr">errors_bad.zbr:7:13: error: throws call needs '?' (auto error-propagation was removed; add '?')</pre>
+      </article>
+
+      <article class="card">
+        <h3>Lists, lambdas and loops</h3>
+        <p>Collections carry the usual functional methods. A lambda is <code>def(x) = expr</code>,
+        and <code>for i, x in xs</code> gives the index first.</p>
+<pre class="code zbr" data-check="run" data-file="words.zbr"><code>def main()
+    var words = ["zebra", "okapi", "quagga", "giraffe"]
+    var long = words.filter(def(w) = w.len &gt; 5).map(def(w) = w.upper())
+    print(long.join(", "))
+    for i, w in words
+        print("${i}: ${w}")</code></pre>
+<pre class="out" data-out="words.zbr">QUAGGA, GIRAFFE
+0: zebra
+1: okapi
+2: quagga
+3: giraffe</pre>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="diagnostics">
+  <div class="wrap">
+    <h2>The compiler explains itself</h2>
+    <p class="section-lede">Zebra looks enough like Python that Python habits come along. Where a
+    habit does not carry over, the error says what to write instead.</p>
+    <div class="grid three">
+      <div class="card tight">
+<pre class="code zbr" data-check="reject" data-file="py_ternary.zbr"><code>def main()
+    var c = true
+    var x = 1 if c else 2
+    print(x)</code></pre>
+<pre class="out err" data-out="py_ternary.zbr">py_ternary.zbr:3:15: error: there is no `a if c else b` in Zebra: the conditional expression is the call form `if(c, a, b)` (QUICKSTART §1.5)</pre>
+      </div>
+      <div class="card tight">
+<pre class="code zbr" data-check="reject" data-file="py_arrow.zbr"><code>def main()
+    var xs = [1, 2, 3]
+    print(xs.map(x =&gt; x * 2))</code></pre>
+<pre class="out err" data-out="py_arrow.zbr">py_arrow.zbr:3:20: error: there is no `x =&gt; expr` arrow lambda in Zebra: write `def(x) = expr` (QUICKSTART §1.5)</pre>
+      </div>
+      <div class="card tight">
+<pre class="code zbr" data-check="run" data-file="division.zbr"><code>def main()
+    print(-7 / 2)
+    print(-7 % 2)</code></pre>
+<pre class="out" data-out="division.zbr">-3
+-1</pre>
+        <p class="note">One habit that does not raise an error: integer division truncates toward
+        zero, as in C, not toward negative infinity as in Python.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gui" class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Desktop apps in one file</h2>
+      <p>GUI programs use the Model-View-Update shape: a model, a union of messages, a pure
+      <code>update</code>, and a <code>view</code> that draws the model. Widgets are native,
+      through libui-ng.</p>
+      <p class="note">GUI support is the newest part of Zebra. The test suite builds GUI programs
+      and runs them headless; it cannot click them, so rendering is checked by hand.</p>
+    </div>
+<pre class="code zbr" data-check="ok" data-file="counter.zbr"><code>struct Counter
+    var count: int
+
+union Msg
+    inc
+    dec
+    reset
+
+def init(): Counter
+    return Counter(count: 0)
+
+def update(model: Counter, msg: Msg): Counter
+    branch msg
+        on Msg.inc   return Counter(count: model.count + 1)
+        on Msg.dec   return Counter(count: model.count - 1)
+        on Msg.reset return Counter(count: 0)
+
+def view(g: Gui, model: Counter)
+    g.text("Count: " + model.count.toString())
+    g.separator()
+    g.button("+", Msg.inc)
+    g.sameLine()
+    g.button("-", Msg.dec)
+    g.sameLine()
+    g.button("Reset", Msg.reset)
+
+def main()
+    Gui.run("Counter", 400, 200, init, update, view)</code></pre>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <h2>Built with itself</h2>
+    <div class="grid three">
+      <a class="card link" href="https://github.com/torial/zebra-language/tree/main/selfhost">
+        <h3>The compiler</h3>
+        <p>Written in Zebra. The test suite compiles the compiler with itself twice and requires
+        the two outputs to be byte-for-byte identical.</p>
+      </a>
+      <a class="card link" href="https://github.com/torial/zebra-ide">
+        <h3>zebra-ide</h3>
+        <p>A desktop IDE written in Zebra, with an embedded Scintilla editor (Windows).</p>
+      </a>
+      <a class="card link" href="https://github.com/torial/zebra-taocp">
+        <h3>zebra-taocp</h3>
+        <p>Algorithms from Knuth's <cite>The Art of Computer Programming</cite>, each checked against
+        a published result.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="band">
+  <div class="wrap">
+    <h2>Status, plainly</h2>
+    <dl class="facts">
+      <dt>Release</dt>
+      <dd>0.9.0, published November 2026. Zebra is before 1.0: the language can still change, and
+      each change is listed in the <a href="https://github.com/torial/zebra-language/blob/main/CHANGELOG.md">changelog</a>.</dd>
+      <dt>Platforms</dt>
+      <dd>Prebuilt for Windows x86-64, Linux x86-64 and macOS on Apple silicon.</dd>
+      <dt>How it compiles</dt>
+      <dd>To native executables, today through Zig. The Zig toolchain ships inside the release, so
+      there is nothing else to install. A second backend, through V, is in progress.</dd>
+      <dt>Testing</dt>
+      <dd>The 0.9.0 release passed the project's full daily test run: 60 gates, among them 1,058
+      smoke tests, 466 programs whose printed output must match a recorded baseline, and the
+      compiler rebuilding itself byte-for-byte.</dd>
+      <dt>Known bugs</dt>
+      <dd>Public, in <a href="https://github.com/torial/zebra-language/blob/main/BUGS.md">BUGS.md</a>.</dd>
+      <dt>License</dt>
+      <dd>MIT, as is the bundled Zig toolchain.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="win">Windows</button>
+      <button role="tab" aria-selected="false" data-tab="unix">Linux and macOS</button>
+      <button role="tab" aria-selected="false" data-tab="src">From source</button>
+    </div>
+    <div class="tab-panel" data-panel="win">
+      <p>In PowerShell:</p>
+<pre class="cmd"><code>irm https://raw.githubusercontent.com/torial/zebra-language/main/install/install.ps1 | iex</code></pre>
+    </div>
+    <div class="tab-panel" data-panel="unix" hidden>
+      <p>In a terminal:</p>
+<pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/torial/zebra-language/main/install/install.sh | sh</code></pre>
+    </div>
+    <div class="tab-panel" data-panel="src" hidden>
+      <p>With Zig 0.17 on your PATH:</p>
+<pre class="cmd"><code>git clone https://github.com/torial/zebra-language
+cd zebra-language
+zig build</code></pre>
+      <p class="note">The compiler is then <code>zig-out/bin/zebra</code>.</p>
+    </div>
+    <p>Or download an archive from the <a href="https://github.com/torial/zebra-language/releases">releases page</a>
+    and see <a href="https://github.com/torial/zebra-language/blob/main/install/README-INSTALL.md">the install notes</a>.
+    Later, <code>zebra up</code> updates an installed release.</p>
+
+    <h3>Your first program</h3>
+    <div class="split even">
+<pre class="code zbr" data-check="run" data-file="hello.zbr"><code>def main()
+    print("hello, zebra")</code></pre>
+      <div>
+<pre class="cmd"><code>zebra hello.zbr</code></pre>
+<pre class="out" data-out="hello.zbr">hello, zebra</pre>
+      </div>
+    </div>
+    <p><code>zebra hello.zbr</code> compiles and runs. <code>zebra --emit-exe=hello hello.zbr</code>
+    keeps the executable instead, and <code>zebra -c hello.zbr</code> checks without building.</p>
+  </div>
+</section>
+
+<section id="learn" class="band">
+  <div class="wrap">
+    <h2>Learn more</h2>
+    <div class="grid three">
+      <a class="card link" href="https://torial.github.io/zebra-language-book/">
+        <h3>The book</h3>
+        <p>A guided introduction, chapter by chapter. Its examples are checked against the latest
+        release by its own CI.</p>
+      </a>
+      <a class="card link" href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">
+        <h3>The reference</h3>
+        <p>QUICKSTART.md: every construct in the language, in one long page.</p>
+      </a>
+      <a class="card link" href="https://github.com/torial/zebra-language">
+        <h3>The source</h3>
+        <p>The compiler, the runtime, the test suite and the bug list.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Zebra is MIT-licensed. &copy; 2026 Sean McKay.
+    <a href="https://github.com/torial/zebra-language">GitHub</a> &middot;
+    <a href="https://github.com/torial/zebra-language/releases">Releases</a> &middot;
+    <a href="https://torial.github.io/zebra-language-book/">Book</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
