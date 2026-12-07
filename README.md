@@ -12,6 +12,7 @@ external resources.
 | `style.css` | all styling; light and dark follow `prefers-color-scheme` |
 | `site.js` | syntax colouring for Zebra code, the install tabs, copy buttons |
 | `favicon.svg` | the mark: a Z on a striped tile |
+| `img/` | the mascot: `zebra.webp` (the home page hero) and `zebra-<pose>.webp`, cut-outs on transparent backgrounds placed beside section headings (decorative, `alt=""`, hidden below 900 px). Drawn on a Tiiny Pocket Lab with Z-Image-Turbo and FLUX.2-klein-4B, recoloured and cut out locally |
 | `CNAME` | `zebralang.org`, for GitHub Pages |
 | `tools/check_examples.py` | compiles every example on every page and compares it with the page |
 | `.github/workflows/examples.yml` | runs the checker against the latest release, Linux and Windows |

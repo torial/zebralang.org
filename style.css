@@ -237,3 +237,28 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
   html { scroll-behavior: auto; }
   .btn:hover, .card.link:hover { transform: none; }
 }
+
+/* The mascot: the zebra in a few poses, one per section at most, tucked into the space to the
+   right of a heading. Decorative (alt=""), never in the reading order, gone on narrow screens. */
+.has-mascot { position: relative; }
+.has-mascot > h1, .has-mascot > h2 { padding-right: 190px; }
+.mascot { position: absolute; right: 24px; top: -34px; height: 150px; width: auto;
+  transform: rotate(4deg); transition: transform 0.25s ease; pointer-events: auto; }
+.mascot.tilt-left { transform: rotate(-5deg); }
+.mascot.tight { height: 112px; top: -62px; }
+.mascot.hero-pose { top: 0; height: 190px; }
+.mascot:hover { transform: rotate(-2deg) translateY(-4px) scale(1.04); }
+.hero-mascot { display: block; width: 240px; height: auto; max-width: 70%; margin: 34px 0 0; border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); transform: rotate(-2.5deg); transition: transform 0.25s ease; }
+.hero-mascot:hover { transform: rotate(1deg) scale(1.03); }
+@media (max-width: 900px) {
+  .mascot { display: none; }
+  .has-mascot > h1, .has-mascot > h2 { padding-right: 0; }
+  .hero-mascot { width: 150px; margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot, .hero-mascot { transition: none; }
+  .mascot:hover { transform: rotate(4deg); }
+  .mascot.tilt-left:hover { transform: rotate(-5deg); }
+  .hero-mascot:hover { transform: rotate(-2.5deg); }
+}
