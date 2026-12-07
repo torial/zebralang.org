@@ -266,10 +266,16 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
 .mascot.tight { height: 112px; top: -62px; }
 .mascot.hero-pose { top: 0; height: 190px; }
 /* A prose page keeps its hero in the page's centred column; the mascot takes the right margin
-   beside it, which is only wide enough from about 1180 px. */
+   beside it, which is wide enough for it at full size from about 1180 px. */
 .has-mascot > .prose { margin: 0 auto; padding: 0 24px; }
 .mascot.hero-pose.beside-prose { right: 0; height: 172px; }
-@media (max-width: 1180px) { .mascot.beside-prose { display: none; } }
+/* Between 901 and 1180 px the margin is too narrow for it, so the mascot shrinks and the hero's text
+   wraps short of it: the right padding grows by however much the mascot (134 px + a 16 px gap) reaches
+   into the centred 44em column. The left edge does not move. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .mascot.hero-pose.beside-prose { height: 130px; right: 10px; } /* the tilt overhangs a flush edge */
+  .has-mascot > .prose { padding-right: max(24px, calc(184px - (100vw - 44em) / 2)); }
+}
 .mascot:hover { transform: rotate(-2deg) translateY(-4px) scale(1.04); }
 .hero-mascot { display: block; width: 240px; height: auto; max-width: 70%; margin: 34px 0 0; border-radius: 22px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); transform: rotate(-2.5deg); transition: transform 0.25s ease; }
