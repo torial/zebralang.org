@@ -201,6 +201,8 @@ table.spell { border-collapse: collapse; width: 100%; max-width: 50em; margin: 1
 table.spell th, table.spell td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line);
                                  vertical-align: top; }
 table.spell th { font-size: 0.9rem; color: var(--ink-soft); }
+/* Four columns at 12 px a side do not fit a 360 px phone: the page scrolled sideways by 15 px. */
+@media (max-width: 520px) { table.spell { font-size: 0.88rem; } table.spell th, table.spell td { padding: 6px 5px; } }
 .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .features h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
 .features ul { margin: 0; padding-left: 1.1em; }
