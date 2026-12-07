@@ -265,10 +265,20 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
 .mascot.tilt-left { transform: rotate(-5deg); }
 .mascot.tight { height: 112px; top: -62px; }
 .mascot.hero-pose { top: 0; height: 190px; }
+/* A prose page keeps its hero in the page's centred column; the mascot takes the right margin
+   beside it, which is only wide enough from about 1180 px. */
+.has-mascot > .prose { margin: 0 auto; padding: 0 24px; }
+.mascot.hero-pose.beside-prose { right: 0; height: 172px; }
+@media (max-width: 1180px) { .mascot.beside-prose { display: none; } }
 .mascot:hover { transform: rotate(-2deg) translateY(-4px) scale(1.04); }
 .hero-mascot { display: block; width: 240px; height: auto; max-width: 70%; margin: 34px 0 0; border-radius: 22px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); transform: rotate(-2.5deg); transition: transform 0.25s ease; }
 .hero-mascot:hover { transform: rotate(1deg) scale(1.03); }
+/* On the dark theme a black gown or hoof would melt into the page: a faint light rim keeps the
+   silhouette. */
+@media (prefers-color-scheme: dark) {
+  .mascot { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.10)); }
+}
 @media (max-width: 900px) {
   .mascot { display: none; }
   .has-mascot > h1, .has-mascot > h2 { padding-right: 0; }
