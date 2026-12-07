@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Zebra?</title>
-<meta name="description" content="What Zebra is for, what it is not, and where it comes from: Cobra, Eiffel, Python and Zig.">
+<meta name="description" content="What Zebra is for, what it is not, the rule its tools follow, and where it comes from: Cobra, Eiffel, Python and Zig.">
 <meta name="checked-examples" content="0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -84,7 +84,46 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="truth">
+  <div class="wrap prose">
+    <h2>Tools that tell the truth</h2>
+    <p>The compiler and its tools are held to one rule, which the project calls UNGIT:
+    <strong>a tool owes you the whole truth it holds, and no more truth than it holds, in the
+    place you are already looking.</strong> The name is a nod to git, a sound design whose
+    everyday surface too often leaves people guessing what it did and why. The rule comes as
+    three tests.</p>
+    <ul class="plain">
+      <li><strong>Nothing withheld.</strong> If the compiler knows why something failed, the
+      error says so, not a log or a page of documentation. A Python habit that does not carry
+      over is answered with what to write instead (there are
+      <a href="index.html#diagnostics">examples on the home page</a>), and a misspelt flag is
+      refused by name rather than ignored.</li>
+      <li><strong>Nothing fabricated.</strong> Unknown, empty and missing each get their own
+      spelling. A value that may be absent is a <code>str?</code>, not a <code>str</code> that
+      is sometimes empty. An integer that overflows stops the program with a message, in
+      release builds too, instead of carrying on with a wrong number.</li>
+      <li><strong>Nothing ambient.</strong> A command takes what you mean from what you type,
+      never from whatever happens to be lying around. A module name in <code>use</code> must
+      match its file's case on every operating system, so a program that builds on Windows
+      builds on Linux, and the error for <code>use helper</code> beside a
+      <code>Helper.zbr</code> names the file and suggests <code>use Helper</code>. A refusal
+      names its reason and the way forward.</li>
+    </ul>
+    <p>The project's own tests are held to the same rule. A check is trusted only after it has
+    been seen to fail, and a report of no failures also says how much it checked, so a check
+    that quietly stopped looking cannot pass for one that found nothing. The same rule is why
+    every example on this site is compiled and run against the latest release, and why the
+    <a href="https://github.com/torial/zebra-language/blob/main/BUGS.md">bug list</a> is
+    public.</p>
+    <p>One question sums it up, and it is asked of error messages, commands and reports before
+    they ship:</p>
+    <blockquote>When this goes wrong at 2am for someone who did not build it, does the tool
+    tell them what it knows, in the place they are already looking, in words that name the
+    fix?</blockquote>
+  </div>
+</section>
+
+<section>
   <div class="wrap prose">
     <h2>Where it comes from</h2>
     <p><strong>Cobra.</strong> <a href="http://cobra-language.com/">Cobra</a>, created by Chuck
@@ -106,7 +145,7 @@
   </div>
 </section>
 
-<section>
+<section class="band">
   <div class="wrap prose">
     <h2>Built with itself</h2>
     <p>The Zebra compiler is written in Zebra. The first compiler was written in Zig; once the
@@ -118,7 +157,7 @@
   </div>
 </section>
 
-<section class="band">
+<section>
   <div class="wrap prose">
     <h2>Acknowledgements</h2>
     <ul class="plain">

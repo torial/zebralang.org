@@ -1,13 +1,14 @@
 # zebralang.org
 
-The website for the Zebra programming language: three static pages, no build step, no
+The website for the Zebra programming language: four static pages, no build step, no
 external resources.
 
 | file | what it is |
 |---|---|
 | `index.html` | the home page: tour, feature list, diagnostics, GUI, status, install |
 | `python.html` | Zebra for Python programmers: Python/Zebra pairs checked to print the same |
-| `why.html` | what Zebra is for and not for, its heritage, acknowledgements (prose, no examples) |
+| `why.html` | what Zebra is for and not for, the UNGIT rule its tools follow, its heritage, acknowledgements (prose, no examples) |
+| `ai.html` | Made with AI: how the language was built, by whom, and how mistakes are handled (prose, no examples) |
 | `style.css` | all styling; light and dark follow `prefers-color-scheme` |
 | `site.js` | syntax colouring for Zebra code, the install tabs, copy buttons |
 | `favicon.svg` | the mark: a Z on a striped tile |
