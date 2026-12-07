@@ -90,6 +90,18 @@ code { font-size: 0.9em; }
 nav { display: flex; gap: 20px; flex-wrap: wrap; }
 nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.95rem; }
 nav a:hover { color: var(--ink); }
+.menu-btn { display: none; align-items: center; gap: 8px; font: inherit; font-size: 0.95rem;
+  color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 12px; cursor: pointer; }
+.menu-btn:hover { border-color: var(--ink-soft); }
+.menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 16px; height: 2px;
+  background: currentColor; border-radius: 1px; position: relative; }
+.menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+.menu-icon::before { top: -5px; }
+.menu-icon::after { top: 5px; }
+.top.open .menu-icon { background: transparent; }
+.top.open .menu-icon::before { top: 0; transform: rotate(45deg); }
+.top.open .menu-icon::after { top: 0; transform: rotate(-45deg); }
 
 /* ---- hero ---- */
 
@@ -228,8 +240,14 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
   .features { grid-template-columns: 1fr 1fr; }
   .facts { grid-template-columns: 1fr; gap: 4px; }
   .facts dd { margin-bottom: 12px; }
-  nav { gap: 14px; }
-  nav a.wide { display: none; }
+  /* Every link stays reachable on a narrow screen. With JS: a Menu button opens them as a list
+     under the header. Without JS: they wrap onto their own row under the logo. */
+  .top-row { flex-wrap: wrap; height: auto; min-height: 60px; row-gap: 0; }
+  nav { width: 100%; gap: 6px 16px; padding: 0 0 12px; }
+  .js .menu-btn { display: inline-flex; }
+  .js nav { display: none; flex-direction: column; gap: 0; padding: 0 0 10px; }
+  .js .top.open nav { display: flex; }
+  .js nav a { padding: 11px 2px; border-top: 1px solid var(--line); font-size: 1.02rem; }
   .pair { grid-template-columns: 1fr; }
 }
 

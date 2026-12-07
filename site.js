@@ -197,4 +197,22 @@
     });
     pre.appendChild(btn);
   });
+
+  // The narrow-screen menu: the button opens and closes the site links; choosing one, or
+  // pressing Escape, closes it again.
+  var top = document.querySelector(".top");
+  var menuBtn = document.querySelector(".menu-btn");
+  if (top && menuBtn) {
+    var setOpen = function (open) {
+      top.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    menuBtn.addEventListener("click", function () { setOpen(!top.classList.contains("open")); });
+    top.querySelectorAll("nav a").forEach(function (a) {
+      a.addEventListener("click", function () { setOpen(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && top.classList.contains("open")) { setOpen(false); menuBtn.focus(); }
+    });
+  }
 })();
