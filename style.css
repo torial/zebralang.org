@@ -287,9 +287,14 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
 @media (prefers-color-scheme: dark) {
   .mascot { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.10)); }
 }
+/* On a narrow screen there is no margin to tuck it into, so the mascot floats beside its heading
+   instead, small, and the heading and the first paragraph wrap around it. Anything that is not
+   running text (a grid, a card, a list of facts) starts below it rather than being squeezed. */
 @media (max-width: 900px) {
-  .mascot { display: none; }
+  .mascot, .mascot.tight, .mascot.hero-pose, .mascot.hero-pose.beside-prose {
+    position: static; float: right; height: 88px; margin: 4px 0 8px 14px; }
   .has-mascot > h1, .has-mascot > h2 { padding-right: 0; }
+  .has-mascot > :not(.mascot):not(h1):not(h2):not(p):not(.prose) { clear: right; }
   .hero-mascot { width: 150px; margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
