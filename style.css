@@ -128,6 +128,8 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
   padding: 22px; min-width: 0;
 }
 .card.tight { padding: 14px; }
+.card.narrow { max-width: 30em; margin-top: 4px; }
+#gotchas ul.plain { max-width: 46em; }
 .card > p:first-of-type { margin-top: 0; }
 .card.link { color: var(--ink); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
 .card.link:hover { border-color: var(--accent); transform: translateY(-2px); }

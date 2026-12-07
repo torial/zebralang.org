@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zebra for Python programmers</title>
 <meta name="description" content="Python programs and the Zebra programs that print the same thing, side by side, with the habits that carry over and the ones that do not.">
-<meta name="checked-examples" content="17">
+<meta name="checked-examples" content="18">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -191,7 +191,7 @@ print(len(squares))</code></pre></div>
 bb medium even
 ccc long odd</pre>
 
-    <h3 class="pair-title">Exceptions</h3>
+    <h3 class="pair-title" id="exceptions">Exceptions</h3>
     <p class="pair-note">A function that can fail says <code>throws</code> in its signature.
     At the call, <code>?</code> passes the error on and <code>catch</code> replaces it with a
     value; <code>catch |e|</code> names it. Leaving both off is a compile error, so a call that
@@ -240,7 +240,59 @@ def main()
   </div>
 </section>
 
-<section id="silent">
+<section id="gotchas">
+  <div class="wrap">
+    <h2>Surprises worth knowing first</h2>
+    <p class="section-lede">Most of Zebra reads like Python. These are the places where a Python
+    habit meets a different design, and they are easier to learn here than from an error
+    message.</p>
+    <ul class="plain">
+      <li><strong>Classes, but no inheritance.</strong> This is the big one. Zebra has classes,
+      with fields, methods, constructors and contracts, but a class never has a parent: there is
+      no <code>class Dog(Animal)</code> and no <code>super()</code>. Code that several classes
+      share goes in a mixin (<code>class Dog adds Barking</code>), and code that works with
+      several kinds of object takes an interface (<code>class Dog implements Animal</code>).</li>
+      <li><strong>No duck typing.</strong> A function that takes an interface accepts only a
+      class that declares <code>implements</code> it. A class that happens to have the right
+      method is refused: "expected Speaker, got Dog (which does not implement Speaker)".</li>
+      <li><strong>Every variable is declared</strong> with <code>var</code> (or
+      <code>const</code>) before it is used; a bare <code>x = 5</code> is "undefined name: 'x'".
+      A variable declared inside an <code>if</code> or a loop ends with that block, where Python
+      would keep it alive after.</li>
+      <li><strong>A list holds one type.</strong> <code>[1, "two"]</code> is refused. A list of
+      different things is a list of an interface or of a union.</li>
+      <li><strong>Conditions are booleans.</strong> There is no truthiness: <code>if xs</code>
+      on a list is an error. Write <code>if xs.len &gt; 0</code>, <code>if s != ""</code>, or
+      <code>if x != nil</code>.</li>
+      <li><strong>Nothing is None unless its type says so.</strong> A <code>str</code> is never
+      nil. A value that may be missing is a <code>str?</code>, and the compiler wants the nil
+      case handled before the value is used.</li>
+      <li><strong>Integers have a size.</strong> A Python <code>int</code> grows without limit;
+      a Zebra <code>int</code> is 64 bits, and arithmetic that overflows stops the program with
+      "integer overflow" rather than growing or wrapping around.</li>
+      <li><strong>A function that can fail says so.</strong> It is declared
+      <code>throws</code>, and every call to it either passes the error on with <code>?</code>
+      or handles it with <code>catch</code>; there is no exception that travels up unannounced
+      (see <a href="#exceptions">the exceptions pair above</a>).</li>
+      <li><strong>A dictionary does not keep insertion order.</strong> Python's has since 3.7.
+      A Zebra <code>HashMap</code> walks its keys in an order of its own, so when the order
+      matters, sort the keys:</li>
+    </ul>
+    <div class="card tight narrow">
+<pre class="code zbr" data-check="run" data-file="sorted_keys.zbr"><code>def main()
+    var ages = {"zoe": 31, "ada": 36, "max": 27}
+    var names = ages.keys()
+    names.sort()
+    for name in names
+        print("${name} ${ages[name]}")</code></pre>
+<pre class="out" data-out="sorted_keys.zbr">ada 36
+max 27
+zoe 31</pre>
+    </div>
+  </div>
+</section>
+
+<section id="silent" class="band">
   <div class="wrap">
     <h2>Same code, different answer</h2>
     <p class="section-lede">These are the ones to know: the two programs look alike, both
@@ -283,7 +335,7 @@ z</pre></div>
   </div>
 </section>
 
-<section class="band">
+<section>
   <div class="wrap">
     <h2>Habits the compiler catches</h2>
     <p class="section-lede">Where a Python spelling does not carry over, the error says what to
@@ -334,7 +386,7 @@ def main()
   </div>
 </section>
 
-<section>
+<section class="band">
   <div class="wrap">
     <h2>What Python does not have</h2>
     <p class="section-lede">The reasons to switch are the checks: contracts on functions and
