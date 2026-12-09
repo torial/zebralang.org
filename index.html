@@ -279,7 +279,7 @@ FAIL: test_keeps_digits: assert failed at slug.zbr:11: left == right -- left: "r
           <li><code>zebra test</code>, with line coverage</li>
           <li><code>zebra fmt</code>, <code>zebra repl</code></li>
           <li><code>zebra build</code>, with build files written in Zebra</li>
-          <li><code>zebra debug</code> and a language server, for editors</li>
+          <li><code>zebra debug</code>, a language server, and a VS Code extension</li>
           <li>An allocation report: <code>--census</code></li>
           <li>Calling C: <code>extern</code></li>
         </ul>
@@ -450,6 +450,16 @@ zig build</code></pre>
     </div>
     <p><code>zebra hello.zbr</code> compiles and runs, printing a few progress lines of its own
     first. <code>zebra -c hello.zbr</code> checks the program without building it.</p>
+
+    <h3>Editor support</h3>
+    <p>Each release also carries a VS Code extension, <code>zebra-vscode-&lt;version&gt;.vsix</code>:
+    syntax colouring, plus diagnostics, hover, go-to-definition, rename, completion and formatting
+    from the language server built into the compiler. Download it from the
+    <a href="https://github.com/torial/zebra-language/releases/latest">latest release</a> and install
+    it from VS Code's Extensions view (<b>...</b> menu, <b>Install from VSIX...</b>), or:</p>
+<pre class="cmd"><code>code --install-extension zebra-vscode-&lt;version&gt;.vsix</code></pre>
+    <p class="note">It runs the <code>zebra</code> on your PATH; settings and limits are in
+    <a href="https://github.com/torial/zebra-language/blob/main/editors/vscode/README.md">its README</a>.</p>
   </div>
 </section>
 
