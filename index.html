@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zebra: a readable language that keeps its contracts</title>
 <meta name="description" content="Zebra is a programming language with contracts, nil tracking and exhaustive pattern matching, compiled to native executables by a compiler written in Zebra.">
-<meta name="checked-examples" content="13">
+<meta name="checked-examples" content="17">
 <meta name="zebra-release" content="0.9.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -234,7 +234,98 @@ FAIL: test_keeps_digits: assert failed at slug.zbr:11: left == right -- left: "r
   </div>
 </section>
 
-<section id="features">
+<section id="close-to-the-metal">
+  <div class="wrap">
+    <h2>Fast, and still checked</h2>
+    <p class="section-lede">Zebra compiles to a native executable through Zig. The checks are
+    still there when it runs: an integer that overflows stops the program in every build,
+    <code>--release</code> included, unless the code says it wants wrapping.</p>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>SIMD vectors are types</h3>
+        <p><code>f32x8</code> is eight <code>f32</code> lanes, and arithmetic on it is
+        element-wise, compiled to the CPU's vector instructions. A comparison gives a mask, which
+        can count, select and reduce.</p>
+<pre class="code zbr" data-check="run" data-file="simd.zbr"><code>def main()
+    var a = f32x8(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0)
+    var half = f32x8.splat(0.5)
+    print(a.dot(half))
+    var big = a &gt; f32x8.splat(4.5)
+    print(big.count())
+    print(big.select(a, f32x8.splat(0.0)).sum())</code></pre>
+<pre class="out" data-out="simd.zbr">18.0
+4
+26.0</pre>
+        <p>Lane types run from <code>u8x32</code> to <code>f64x4</code>. <code>--cpu=x86_64+avx2</code>
+        builds for 256-bit registers; the default runs on any x86-64.</p>
+      </article>
+
+      <article class="card">
+        <h3>Overflow stops; wrapping is spelled</h3>
+        <p>A plain <code>+</code> that does not fit stops the program. When wrapping or clamping
+        is what you mean, the operator says so: <code>+%</code> wraps, <code>+|</code>
+        saturates, and the same goes for <code>-</code> and <code>*</code>.</p>
+<pre class="code zbr" data-check="run" data-file="overflow.zbr" data-rc="1"><code>def main()
+    var level: byte = 250
+    print(level +% 10)
+    print(level +| 10)
+    var counts = [9223372036854775807]
+    print(counts[0] *% 2)
+    print(counts[0] + 1)
+    print("not reached")</code></pre>
+<pre class="out err" data-out="overflow.zbr">4
+255
+-2
+panic: integer overflow</pre>
+      </article>
+
+      <article class="card">
+        <h3>Generators</h3>
+        <p>A function that returns <code>Iter(T)</code> and uses <code>yield</code> is a
+        generator: its body runs one value at a time, as the loop asks for them, and its
+        locals are kept between values.</p>
+<pre class="code zbr" data-check="run" data-file="totals.zbr"><code>def runningTotal(xs: List(int)): Iter(int)
+    var total = 0
+    for x in xs
+        total = total + x
+        yield total
+
+def main()
+    for t in runningTotal([3, 1, 4, 1, 5])
+        print(t)</code></pre>
+<pre class="out" data-out="totals.zbr">3
+4
+8
+9
+14</pre>
+      </article>
+
+      <article class="card">
+        <h3>Structs, copied and updated</h3>
+        <p>A <code>struct</code> is a value: assigning it copies it. <code>except</code> makes
+        a copy with some fields changed and leaves the original alone, which suits settings,
+        coordinates and anything else that should not change behind your back.</p>
+<pre class="code zbr" data-check="run" data-file="config.zbr"><code>struct Config
+    var host: str
+    var port: int
+    var debug: bool
+
+def main()
+    var prod = Config("example.org", 443, false)
+    var dev = prod except
+        host = "localhost"
+        debug = true
+    print("${prod.host}:${prod.port} ${prod.debug}")
+    print("${dev.host}:${dev.port} ${dev.debug}")</code></pre>
+<pre class="out" data-out="config.zbr">example.org:443 false
+localhost:443 true</pre>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="band">
   <div class="wrap">
     <h2>What is in the box</h2>
     <p class="section-lede">Everything below is part of the 0.9.0 release. Each item is in the
@@ -249,6 +340,7 @@ FAIL: test_keeps_digits: assert failed at slug.zbr:11: left == right -- left: "r
           <li>Unions and an exhaustive <code>branch</code></li>
           <li>Errors in the signature: <code>throws</code>, <code>?</code>, <code>catch</code></li>
           <li>Constrained types: <code>type Port = int where ...</code></li>
+          <li>Integer overflow stops the program, in every build</li>
         </ul>
       </div>
       <div>
@@ -259,6 +351,8 @@ FAIL: test_keeps_digits: assert failed at slug.zbr:11: left == right -- left: "r
           <li>Generics, with constraints</li>
           <li>Lambdas and closures</li>
           <li>Generators, with <code>yield</code></li>
+          <li>SIMD vector types and masks: <code>f32x8</code>, <code>i32x4</code>, ...</li>
+          <li>Wrapping and saturating arithmetic: <code>+%</code>, <code>+|</code></li>
           <li>Modules (<code>use</code>) and namespaces</li>
         </ul>
       </div>

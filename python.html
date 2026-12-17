@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zebra for Python programmers</title>
 <meta name="description" content="Python programs and the Zebra programs that print the same thing, side by side, with the habits that carry over and the ones that do not.">
-<meta name="checked-examples" content="18">
+<meta name="checked-examples" content="20">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -61,8 +61,9 @@
     for i in range(times):
         print(f"hello, {name} #{i}")
 
-greet("ada")
-greet("alan", times=2)</code></pre></div>
+if __name__ == "__main__":
+    greet("ada")
+    greet("alan", times=2)</code></pre></div>
       <div><div class="lang">Zebra</div>
 <pre class="code zbr" data-check="run" data-file="greet.zbr"><code>def greet(name: str, times: int = 1)
     for i in 0..times
@@ -91,10 +92,11 @@ hello, alan #1</pre>
         self.count += 1
         return self.count
 
-c = Counter(10)
-c.bump()
-print(c.bump())
-print(Counter().bump())</code></pre></div>
+if __name__ == "__main__":
+    c = Counter(10)
+    c.bump()
+    print(c.bump())
+    print(Counter().bump())</code></pre></div>
       <div><div class="lang">Zebra</div>
 <pre class="code zbr" data-check="run" data-file="counter.zbr"><code>class Counter
     var count: int
@@ -123,12 +125,13 @@ def main()
     with <code>nil</code>.</p>
     <div class="pair">
       <div><div class="lang">Python</div>
-<pre class="code py" data-check="python" data-file="ages.py" data-expect="ages.zbr"><code>ages = {"ada": 36, "alan": 41}
-print(ages.get("ada", 0))
-print(ages.get("grace", 0))
-age = ages.get("grace")
-if age is None:
-    print("grace: unknown")</code></pre></div>
+<pre class="code py" data-check="python" data-file="ages.py" data-expect="ages.zbr"><code>if __name__ == "__main__":
+    ages = {"ada": 36, "alan": 41}
+    print(ages.get("ada", 0))
+    print(ages.get("grace", 0))
+    age = ages.get("grace")
+    if age is None:
+        print("grace: unknown")</code></pre></div>
       <div><div class="lang">Zebra</div>
 <pre class="code zbr" data-check="run" data-file="ages.zbr"><code>def main()
     var ages = {"ada": 36, "alan": 41}
@@ -149,10 +152,11 @@ grace: unknown</pre>
     their type keeps this program compiling on 0.9.0, which does not infer them.</p>
     <div class="pair">
       <div><div class="lang">Python</div>
-<pre class="code py" data-check="python" data-file="evens.py" data-expect="evens.zbr"><code>nums = [1, 2, 3, 4, 5, 6]
-squares = [n * n for n in nums if n % 2 == 0]
-print(squares)
-print(len(squares))</code></pre></div>
+<pre class="code py" data-check="python" data-file="evens.py" data-expect="evens.zbr"><code>if __name__ == "__main__":
+    nums = [1, 2, 3, 4, 5, 6]
+    squares = [n * n for n in nums if n % 2 == 0]
+    print(squares)
+    print(len(squares))</code></pre></div>
       <div><div class="lang">Zebra</div>
 <pre class="code zbr" data-check="run" data-file="evens.zbr"><code>def main()
     var nums = [1, 2, 3, 4, 5, 6]
@@ -171,14 +175,15 @@ print(len(squares))</code></pre></div>
     form <code>if(c, a, b)</code>.</p>
     <div class="pair">
       <div><div class="lang">Python</div>
-<pre class="code py" data-check="python" data-file="habits.py" data-expect="habits.zbr"><code>for w in ["a", "bb", "ccc"]:
-    if len(w) == 1:
-        size = "short"
-    elif len(w) == 2:
-        size = "medium"
-    else:
-        size = "long"
-    print(f"{w} {size} {'even' if len(w) % 2 == 0 else 'odd'}")</code></pre></div>
+<pre class="code py" data-check="python" data-file="habits.py" data-expect="habits.zbr"><code>if __name__ == "__main__":
+    for w in ["a", "bb", "ccc"]:
+        if len(w) == 1:
+            size = "short"
+        elif len(w) == 2:
+            size = "medium"
+        else:
+            size = "long"
+        print(f"{w} {size} {'even' if len(w) % 2 == 0 else 'odd'}")</code></pre></div>
       <div><div class="lang">Zebra</div>
 <pre class="code zbr" data-check="run" data-file="habits.zbr"><code>def main()
     for w in ["a", "bb", "ccc"]
@@ -209,17 +214,18 @@ ccc long odd</pre>
         raise ValueError(f"negative: {n}")
     return n
 
-print(parse_age("42"))
-try:
-    a = parse_age("-3")
-except ValueError:
-    a = -1
-print(a)
-try:
-    msg = parse_age("x")
-except ValueError as e:
-    msg = len(str(e))
-print(msg)</code></pre></div>
+if __name__ == "__main__":
+    print(parse_age("42"))
+    try:
+        a = parse_age("-3")
+    except ValueError:
+        a = -1
+    print(a)
+    try:
+        msg = parse_age("x")
+    except ValueError as e:
+        msg = len(str(e))
+    print(msg)</code></pre></div>
       <div><div class="lang">Zebra</div>
 <pre class="code zbr" data-check="run" data-file="errs.zbr"><code>def parseAge(s: str): int throws
     var n = s.tryInt()
@@ -240,6 +246,51 @@ def main()
 <pre class="out" data-out="errs.zbr">42
 -1
 15</pre>
+
+    <h3 class="pair-title">Generators</h3>
+    <p class="pair-note"><code>yield</code> works as it does in Python. A generator's return
+    type is <code>Iter(T)</code>, and the loop pulls one value at a time. Python's
+    <code>a, b = b, a + b</code> has no Zebra spelling yet, so a temporary does the swap.</p>
+    <div class="pair">
+      <div><div class="lang">Python</div>
+<pre class="code py" data-check="python" data-file="fib.py" data-expect="fib.zbr"><code>def fib():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+if __name__ == "__main__":
+    for n in fib():
+        if n &gt; 50:
+            break
+        print(n)</code></pre></div>
+      <div><div class="lang">Zebra</div>
+<pre class="code zbr" data-check="run" data-file="fib.zbr"><code>def fib(): Iter(int)
+    var a = 0
+    var b = 1
+    while true
+        yield a
+        var t = a + b
+        a = b
+        b = t
+
+def main()
+    for n in fib()
+        if n &gt; 50
+            break
+        print(n)</code></pre></div>
+    </div>
+    <div class="out-label">both print</div>
+<pre class="out" data-out="fib.zbr">0
+1
+1
+2
+3
+5
+8
+13
+21
+34</pre>
   </div>
 </section>
 
@@ -302,11 +353,12 @@ zoe 31</pre>
     compile without a warning, and they print different things.</p>
     <div class="pair">
       <div><div class="lang">Python</div>
-<pre class="code py" data-check="python" data-file="silent.py"><code>print(-7 // 2)
-print(-7 % 2)
-print(7 // 2)
-print(7 / 2)
-print("zebra"[0])</code></pre>
+<pre class="code py" data-check="python" data-file="silent.py"><code>if __name__ == "__main__":
+    print(-7 // 2)
+    print(-7 % 2)
+    print(7 // 2)
+    print(7 / 2)
+    print("zebra"[0])</code></pre>
 <pre class="out" data-out="silent.py">-4
 1
 3
