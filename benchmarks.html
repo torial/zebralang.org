@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zebra benchmarks</title>
+<meta name="description" content="Zebra 0.9.0 measured against C, Rust, Go, Zig, Nim and Odin in two public benchmark suites, run on one GitHub machine per table.">
+<meta name="checked-examples" content="0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><span>Zebra</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+    <nav id="site-nav" aria-label="Site">
+      <a href="index.html#taste">Tour</a>
+      <a href="python.html">From Python</a>
+      <a href="why.html">Why Zebra</a>
+      <a href="ai.html">Made with AI</a>
+      <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://torial.github.io/zebra-language-book/">Book</a>
+      <a href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">Reference</a>
+      <a href="https://github.com/torial/zebra-language">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero page-hero">
+  <div class="wrap prose">
+    <p class="eyebrow">Benchmarks</p>
+    <h1>How fast is Zebra?</h1>
+    <p class="lede">Zebra 0.9.0, measured in two public benchmark suites with each suite&rsquo;s
+    own harness, on GitHub&rsquo;s machines. All rows of a table come from one machine. These
+    are our runs, not either suite&rsquo;s official results.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap prose">
+    <h2>One loop: the Leibniz series</h2>
+    <p><a href="https://github.com/niklas-heer/speed-comparison">speed-comparison</a> times one
+    loop: a billion terms of the Leibniz series for &pi;. Each target was built and run in the
+    suite&rsquo;s pinned Devbox image, one after another on one runner (AMD EPYC 9V74), with one
+    warm-up and three timed runs. Times are the median.</p>
+    <table class="spell">
+      <thead><tr><th scope="col">Language</th><th scope="col">Median (s)</th><th scope="col">How the entry is built</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">C (gcc 16.2)</th><td>0.318</td><td>fast-math flags, vectorised</td></tr>
+      <tr><th scope="row">Rust 1.98</th><td>0.820</td><td>32-bit unsigned counter, no overflow checks</td></tr>
+      <tr><th scope="row">Go 1.27</th><td>1.248</td><td></td></tr>
+      <tr><th scope="row"><strong>Zebra 0.9.0</strong></th><td><strong>1.271</strong></td><td>overflow checks on, IEEE order</td></tr>
+      <tr><th scope="row">Zig 0.16</th><td>1.298</td><td>fast-math</td></tr>
+      </tbody>
+    </table>
+    <p>Zebra&rsquo;s release build keeps its integer overflow checks. On this loop they cost
+    nothing measurable: written with wrapping arithmetic instead, or with the runtime checks
+    switched off in the generated code, the program ran within 1&nbsp;ms of the checked one on
+    the same machine. Zebra&rsquo;s answer, 3.1415926545880506, is the one Rust prints; the C, Go
+    and Zig entries print slightly different values.</p>
+    <p class="note">The Zebra entry has been submitted to the suite
+    (<a href="https://github.com/niklas-heer/speed-comparison/pull/359">pull request #359</a>).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2>Eight programs: Programming Language Benchmarks</h2>
+    <p>The <a href="https://github.com/hanabi1224/Programming-Language-Benchmarks">Programming
+    Language Benchmarks</a> suite has many small programs per language. We wrote nine of them in
+    Zebra and ran the suite&rsquo;s harness in
+    <a href="https://github.com/torial/Programming-Language-Benchmarks/tree/add-zebra">a fork</a>,
+    with every language on one 4-core runner (AMD EPYC 9V74). Each time is the mean of three
+    runs, in milliseconds, for the largest input; lower is better. Each column shows that
+    language&rsquo;s fastest single-threaded program, because Zebra&rsquo;s programs are
+    single-threaded. The ninth program, helloworld, is left out.</p>
+    <table class="spell">
+      <thead><tr><th scope="col">Problem</th><th scope="col">Input</th><th scope="col">Zebra 0.9.0</th><th scope="col">Go 1.27 / TinyGo 0.45</th><th scope="col">Nim 2.4.4</th><th scope="col">Odin (dev-2024-11)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">binarytrees</th><td>18</td><td>over 5 s</td><td>1,660</td><td>498</td><td>1,834</td></tr>
+      <tr><th scope="row">fannkuch-redux</th><td>11</td><td>2,465</td><td>563&thinsp;*</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><th scope="row">fasta</th><td>2,500,000</td><td>355</td><td>105&thinsp;*</td><td>192</td><td>&mdash;</td></tr>
+      <tr><th scope="row">lru</th><td>1,000 / 3,000,000</td><td>over 5 s</td><td>294</td><td>278</td><td>390</td></tr>
+      <tr><th scope="row">mandelbrot</th><td>5,000</td><td>1,420</td><td>2,107</td><td>344</td><td>250</td></tr>
+      <tr><th scope="row">nbody</th><td>5,000,000</td><td>292</td><td>292</td><td>270</td><td>296</td></tr>
+      <tr><th scope="row">nsieve</th><td>12</td><td>411</td><td>296</td><td>313</td><td>324</td></tr>
+      <tr><th scope="row">spectral-norm</th><td>8,000</td><td>3,297</td><td>3,333</td><td>2,121</td><td>3,367</td></tr>
+      </tbody>
+    </table>
+    <p class="note">* Go has only a multi-threaded program for this problem.
+    &ldquo;Over 5&nbsp;s&rdquo; means the run passed the harness&rsquo;s time limit. A dash means
+    the suite has no program in that language. The suite&rsquo;s C, Rust, Zig and V programs did
+    not build on the fork&rsquo;s current toolchains (its C uses a builtin that current clang
+    removed, and its Zig build script an API that current Zig removed), so those languages are
+    missing.</p>
+
+    <h3>What the table shows</h3>
+    <ul class="plain">
+      <li><strong>nbody and spectral-norm</strong>, which are floating-point loops: Zebra is level
+      with Go and Odin. Nim is faster on spectral-norm.</li>
+      <li><strong>mandelbrot</strong>: Zebra is faster than Go, and four to six times slower than
+      Nim and Odin.</li>
+      <li><strong>nsieve and fasta</strong>: Zebra is 1.3 to 1.9 times slower than the fastest
+      single-threaded program.</li>
+      <li><strong>fannkuch-redux</strong>: the only other program in this run is Go&rsquo;s
+      multi-threaded one, so there is no like-for-like comparison.</li>
+      <li><strong>binarytrees and lru</strong> are slow because of two problems in Zebra&rsquo;s
+      runtime, which this run found:
+        <ul>
+          <li>A <code>HashMap</code> that keeps removing and adding keys fills with tombstones and
+          slows to a scan of the whole table
+          (<a href="https://github.com/torial/zebra-language/issues/97">#97</a>). With the map
+          cleaned up periodically, the same loop ran more than ten times faster.</li>
+          <li>In a single-threaded build, every <code>allocate Arena()</code> block asks the
+          operating system for fresh memory, so binarytrees spends most of its time in the kernel
+          (<a href="https://github.com/torial/zebra-language/issues/98">#98</a>).</li>
+        </ul>
+      Both will be measured again once they are fixed.</li>
+    </ul>
+
+    <h3>How to check it</h3>
+    <p>The Zebra programs and the build line are on the fork&rsquo;s
+    <a href="https://github.com/torial/Programming-Language-Benchmarks/tree/add-zebra/bench/algorithm"><code>add-zebra</code></a>
+    branch, and the raw results are attached to
+    <a href="https://github.com/torial/Programming-Language-Benchmarks/actions/runs/50375042759">the
+    run</a>. The suite checks each program&rsquo;s output against its expected output when it
+    builds the program. The Leibniz runs are
+    <a href="https://github.com/torial/speed-comparison/actions/runs/50368939877">the table</a>,
+    and the overflow-check comparisons
+    <a href="https://github.com/torial/speed-comparison/actions/runs/50371872736">one</a> and
+    <a href="https://github.com/torial/speed-comparison/actions/runs/50372611765">two</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Zebra is MIT-licensed. &copy; 2026 Sean McKay.
+    <a href="https://github.com/torial/zebra-language">GitHub</a> &middot;
+    <a href="https://github.com/torial/zebra-language/releases">Releases</a> &middot;
+    <a href="https://torial.github.io/zebra-language-book/">Book</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
