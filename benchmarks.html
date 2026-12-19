@@ -80,13 +80,13 @@
     for the largest input of each problem; lower is better. The twelfth program, helloworld, is
     left out.</p>
     <p>Every program was run five times in each of three separate jobs, on three 4-core GitHub
-    runners (Ubuntu 24.04). GitHub gave two of the jobs an AMD EPYC 7763 and the third an AMD
-    EPYC 9V45. The first three tables pool the two EPYC 7763 jobs. In the time tables each cell
-    is the <strong>median</strong> of those ten runs in milliseconds, with the <strong>mean
-    &plusmn; standard deviation</strong> of the same runs beneath it; hovering over a cell shows
-    each job&rsquo;s own median. Times from different processors are not averaged together,
-    because the difference would measure the hardware. The fourth table compares the three jobs
-    by ratio instead.</p>
+    runners (Ubuntu 24.04). Each job got a different processor: an Intel Xeon 6973P-C, an Intel
+    Xeon 6975P-C and an AMD EPYC 9V74. Times from different processors are not averaged together,
+    because the difference would measure the hardware, so the first three tables come from one
+    job: the one the run lists first, on the Xeon 6973P-C. It was picked by its place in the run,
+    not by its results. In the time tables each cell is the <strong>median</strong> of its five
+    runs in milliseconds, with the <strong>mean &plusmn; standard deviation</strong> of the same
+    runs beneath it. The fourth table compares all three jobs by ratio.</p>
     <p>Python is CPython 3.15.3 running the suite&rsquo;s own Python programs. It is the
     interpreter most people run, so it is the one we measured; PyPy and other Python
     implementations are not included.</p>
@@ -97,33 +97,40 @@
     <table class="spell wide">
       <thead><tr><th scope="col">Problem</th><th scope="col">Input</th><th scope="col">Zebra 0.9.1</th><th scope="col">C</th><th scope="col">Rust</th><th scope="col">Zig 0.17.1</th><th scope="col">Go</th><th scope="col">Nim 2.4.4</th><th scope="col">Odin</th><th scope="col">V 0.5.3</th><th scope="col">Python (CPython 3.15.3)</th></tr></thead>
       <tbody>
-      <tr><th scope="row">binarytrees</th><td>18</td><td><span title="per-job medians: 1,125 / 1,140; 10 runs">1,137</span><small>1,134 &plusmn; 12</small></td><td>&mdash;</td><td><span title="per-job medians: 1,403 / 1,432; 10 runs">1,415</span><small>1,415 &plusmn; 20</small></td><td><span title="per-job medians: 1,844 / 1,961; 10 runs">1,888</span><small>1,899 &plusmn; 67</small></td><td><span title="per-job medians: 1,888 / 2,103; 10 runs">2,035</span><small>2,003 &plusmn; 113</small></td><td><span title="per-job medians: 621 / 654; 10 runs">642</span><small>645 &plusmn; 36</small></td><td><span title="per-job medians: 2,350 / 2,416; 10 runs">2,411</span><small>2,399 &plusmn; 50</small></td><td><span title="per-job medians: 1,122 / 1,160; 10 runs">1,142</span><small>1,144 &plusmn; 25</small></td><td>over 5 s</td></tr>
-      <tr><th scope="row">fannkuch-redux</th><td>11</td><td><span title="per-job medians: 2,805 / 2,802; 10 runs">2,803</span><small>2,802 &plusmn; 21</small></td><td>&mdash;</td><td><span title="per-job medians: 1,505 / 1,504; 10 runs">1,505</span><small>1,506 &plusmn; 13</small></td><td><span title="per-job medians: 2,802 / 2,806; 10 runs">2,804</span><small>2,808 &plusmn; 11</small></td><td><span title="per-job medians: 706 / 706; 10 runs">706&thinsp;*</span><small>709 &plusmn; 13</small></td><td>&mdash;</td><td>&mdash;</td><td><span title="per-job medians: 2,872 / 2,892; 10 runs">2,878</span><small>2,914 &plusmn; 104</small></td><td>&mdash;</td></tr>
-      <tr><th scope="row">fasta</th><td>2,500,000</td><td><span title="per-job medians: 387 / 384; 10 runs">386</span><small>386 &plusmn; 3.1</small></td><td>&mdash;</td><td><span title="per-job medians: 90 / 89; 10 runs">90</span><small>90 &plusmn; 3.1</small></td><td><span title="per-job medians: 145 / 139; 10 runs">141</span><small>142 &plusmn; 3.3</small></td><td><span title="per-job medians: 118 / 119; 10 runs">118&thinsp;*</span><small>119 &plusmn; 1.1</small></td><td><span title="per-job medians: 241 / 240; 10 runs">240</span><small>240 &plusmn; 3.5</small></td><td>&mdash;</td><td><span title="per-job medians: 734 / 744; 10 runs">736</span><small>738 &plusmn; 5.6</small></td><td><span title="per-job medians: 4,548 / 4,643; 10 runs">4,607</span><small>4,599 &plusmn; 76</small></td></tr>
-      <tr><th scope="row">json-serde</th><td>sample / 5,000</td><td><span title="per-job medians: 116 / 122; 10 runs">118</span><small>118 &plusmn; 4.4</small></td><td>&mdash;</td><td><span title="per-job medians: 28 / 30; 10 runs">28</span><small>30 &plusmn; 2.6</small></td><td>&mdash;</td><td><span title="per-job medians: 66 / 67; 10 runs">66</span><small>66 &plusmn; 2.5</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span title="per-job medians: 227 / 223; 10 runs">226</span><small>226 &plusmn; 4.6</small></td></tr>
-      <tr><th scope="row">knucleotide</th><td>2500000_in</td><td><span title="per-job medians: 1,172 / 1,182; 10 runs">1,180</span><small>1,179 &plusmn; 12</small></td><td><span title="per-job medians: 179 / 180; 10 runs">180&thinsp;*</span><small>181 &plusmn; 4.7</small></td><td><span title="per-job medians: 383 / 392; 10 runs">389</span><small>393 &plusmn; 13</small></td><td><span title="per-job medians: 391 / 395; 10 runs">395</span><small>395 &plusmn; 5.5</small></td><td><span title="per-job medians: 691 / 690; 10 runs">691&thinsp;*</span><small>689 &plusmn; 4.4</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>over 5 s</td></tr>
-      <tr><th scope="row">lru</th><td>1,000 / 3,000,000</td><td><span title="per-job medians: 372 / 369; 10 runs">370</span><small>370 &plusmn; 3.3</small></td><td>&mdash;</td><td><span title="per-job medians: 125 / 141; 10 runs">139</span><small>141 &plusmn; 14</small></td><td><span title="per-job medians: 93 / 101; 10 runs">96</span><small>97 &plusmn; 4.7</small></td><td><span title="per-job medians: 358 / 358; 10 runs">358</span><small>359 &plusmn; 7.9</small></td><td><span title="per-job medians: 328 / 325; 10 runs">326</span><small>326 &plusmn; 5.1</small></td><td><span title="per-job medians: 457 / 458; 10 runs">458</span><small>457 &plusmn; 4.1</small></td><td>over 5 s</td><td><span title="per-job medians: 3,822 / 3,863; 10 runs">3,825</span><small>3,821 &plusmn; 53</small></td></tr>
-      <tr><th scope="row">mandelbrot</th><td>5,000</td><td><span title="per-job medians: 278 / 278; 10 runs">278</span><small>279 &plusmn; 2.2</small></td><td><span title="per-job medians: 300 / 302; 10 runs">301</span><small>300 &plusmn; 2.2</small></td><td><span title="per-job medians: 253 / 254; 10 runs">254</span><small>255 &plusmn; 1.6</small></td><td><span title="per-job medians: 256 / 256; 10 runs">256</span><small>256 &plusmn; 2.1</small></td><td><span title="per-job medians: 2,516 / 2,519; 10 runs">2,518</span><small>2,519 &plusmn; 16</small></td><td><span title="per-job medians: 382 / 389; 10 runs">387</span><small>387 &plusmn; 5.9</small></td><td><span title="per-job medians: 291 / 289; 10 runs">290</span><small>291 &plusmn; 3.6</small></td><td><span title="per-job medians: 298 / 299; 10 runs">299</span><small>298 &plusmn; 3.1</small></td><td>&mdash;</td></tr>
-      <tr><th scope="row">merkletrees</th><td>17</td><td><span title="per-job medians: 1,182 / 1,187; 10 runs">1,185</span><small>1,185 &plusmn; 9.2</small></td><td>&mdash;</td><td><span title="per-job medians: 725 / 717; 10 runs">725</span><small>722 &plusmn; 12</small></td><td><span title="per-job medians: 783 / 769; 10 runs">782</span><small>778 &plusmn; 11</small></td><td><span title="per-job medians: 1,255 / 1,311; 10 runs">1,280</span><small>1,279 &plusmn; 32</small></td><td><span title="per-job medians: 378 / 392; 10 runs">389</span><small>390 &plusmn; 13</small></td><td>&mdash;</td><td>&mdash;</td><td>over 5 s</td></tr>
-      <tr><th scope="row">nbody</th><td>5,000,000</td><td><span title="per-job medians: 348 / 353; 10 runs">349</span><small>351 &plusmn; 4.1</small></td><td><span title="per-job medians: 263 / 262; 10 runs">263</span><small>264 &plusmn; 3.0</small></td><td><span title="per-job medians: 164 / 164; 10 runs">164</span><small>164 &plusmn; 0.7</small></td><td><span title="per-job medians: 190 / 192; 10 runs">191</span><small>191 &plusmn; 1.0</small></td><td><span title="per-job medians: 343 / 350; 10 runs">345</span><small>347 &plusmn; 5.0</small></td><td><span title="per-job medians: 320 / 321; 10 runs">321</span><small>321 &plusmn; 1.9</small></td><td><span title="per-job medians: 355 / 355; 10 runs">355</span><small>356 &plusmn; 2.2</small></td><td><span title="per-job medians: 334 / 338; 10 runs">335</span><small>336 &plusmn; 1.9</small></td><td>over 5 s</td></tr>
-      <tr><th scope="row">nsieve</th><td>12</td><td><span title="per-job medians: 528 / 514; 10 runs">525</span><small>522 &plusmn; 11</small></td><td><span title="per-job medians: 353 / 379; 10 runs">359</span><small>368 &plusmn; 23</small></td><td><span title="per-job medians: 335 / 332; 10 runs">334</span><small>333 &plusmn; 3.0</small></td><td><span title="per-job medians: 351 / 352; 10 runs">352</span><small>351 &plusmn; 3.5</small></td><td><span title="per-job medians: 341 / 424; 10 runs">382</span><small>385 &plusmn; 50</small></td><td><span title="per-job medians: 321 / 407; 10 runs">356</span><small>364 &plusmn; 45</small></td><td><span title="per-job medians: 343 / 409; 10 runs">375</span><small>379 &plusmn; 38</small></td><td><span title="per-job medians: 351 / 396; 10 runs">366</span><small>374 &plusmn; 29</small></td><td>over 5 s</td></tr>
-      <tr><th scope="row">spectral-norm</th><td>8,000</td><td><span title="per-job medians: 3,890 / 3,910; 10 runs">3,902</span><small>3,901 &plusmn; 22</small></td><td><span title="per-job medians: 752 / 752; 10 runs">752&thinsp;*</span><small>752 &plusmn; 8.4</small></td><td><span title="per-job medians: 1,046 / 1,049; 10 runs">1,048</span><small>1,048 &plusmn; 3.8</small></td><td><span title="per-job medians: 3,704 / 3,704; 10 runs">3,704</span><small>3,704 &plusmn; 6.6</small></td><td><span title="per-job medians: 3,723 / 3,747; 10 runs">3,724</span><small>3,732 &plusmn; 18</small></td><td><span title="per-job medians: 3,592 / 3,596; 10 runs">3,595</span><small>3,595 &plusmn; 3.4</small></td><td><span title="per-job medians: 3,616 / 3,608; 10 runs">3,612</span><small>3,612 &plusmn; 8.1</small></td><td><span title="per-job medians: 3,594 / 3,609; 10 runs">3,597</span><small>3,605 &plusmn; 20</small></td><td>over 5 s</td></tr>
+      <tr><th scope="row">binarytrees</th><td>18</td><td><span title="median of 5 runs in one job">1,485</span><small>1,491 &plusmn; 14</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">1,041</span><small>1,035 &plusmn; 16</small></td><td><span title="median of 5 runs in one job">1,343</span><small>1,373 &plusmn; 62</small></td><td><span title="median of 5 runs in one job">3,004</span><small>3,003 &plusmn; 7.9</small></td><td><span title="median of 5 runs in one job">595</span><small>594 &plusmn; 8.5</small></td><td><span title="median of 5 runs in one job">1,805</span><small>1,802 &plusmn; 17</small></td><td><span title="median of 5 runs in one job">1,160</span><small>1,187 &plusmn; 72</small></td><td><span title="median of 5 runs in one job">5,488</span><small>5,493 &plusmn; 33</small></td></tr>
+      <tr><th scope="row">fannkuch-redux</th><td>11</td><td><span title="median of 5 runs in one job">2,532</span><small>2,537 &plusmn; 21</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">1,063</span><small>1,063 &plusmn; 3.1</small></td><td><span title="median of 5 runs in one job">2,140</span><small>2,139 &plusmn; 2.3</small></td><td><span title="median of 5 runs in one job">663&thinsp;*</span><small>670 &plusmn; 17</small></td><td>&mdash;</td><td>&mdash;</td><td><span title="median of 5 runs in one job">2,467</span><small>2,473 &plusmn; 16</small></td><td>&mdash;</td></tr>
+      <tr><th scope="row">fasta</th><td>2,500,000</td><td><span title="median of 5 runs in one job">348</span><small>347 &plusmn; 0.9</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">85</span><small>85 &plusmn; 0.7</small></td><td><span title="median of 5 runs in one job">124</span><small>124 &plusmn; 0.6</small></td><td><span title="median of 5 runs in one job">139&thinsp;*</span><small>140 &plusmn; 2.2</small></td><td><span title="median of 5 runs in one job">239</span><small>242 &plusmn; 7.1</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">491</span><small>494 &plusmn; 6.6</small></td><td><span title="median of 5 runs in one job">3,061</span><small>3,070 &plusmn; 28</small></td></tr>
+      <tr><th scope="row">json-serde</th><td>sample / 5,000</td><td><span title="median of 5 runs in one job">90</span><small>91 &plusmn; 2.1</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">22</span><small>22 &plusmn; 1.2</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">49</span><small>49 &plusmn; 1.0</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span title="median of 5 runs in one job">169</span><small>170 &plusmn; 3.2</small></td></tr>
+      <tr><th scope="row">knucleotide</th><td>2500000_in</td><td><span title="median of 5 runs in one job">1,084</span><small>1,083 &plusmn; 17</small></td><td><span title="median of 5 runs in one job">185&thinsp;*</span><small>185 &plusmn; 4.1</small></td><td><span title="median of 5 runs in one job">314</span><small>319 &plusmn; 13</small></td><td><span title="median of 5 runs in one job">386</span><small>386 &plusmn; 4.6</small></td><td><span title="median of 5 runs in one job">497&thinsp;*</span><small>492 &plusmn; 9.9</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span title="median of 5 runs in one job">3,987&thinsp;*</span><small>4,005 &plusmn; 54</small></td></tr>
+      <tr><th scope="row">lru</th><td>1,000 / 3,000,000</td><td><span title="median of 5 runs in one job">381</span><small>384 &plusmn; 12</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">126</span><small>129 &plusmn; 18</small></td><td><span title="median of 5 runs in one job">75</span><small>74 &plusmn; 0.7</small></td><td><span title="median of 5 runs in one job">295</span><small>301 &plusmn; 11</small></td><td><span title="median of 5 runs in one job">290</span><small>290 &plusmn; 1.7</small></td><td><span title="median of 5 runs in one job">385</span><small>384 &plusmn; 3.7</small></td><td>over 15&nbsp;s</td><td><span title="median of 5 runs in one job">2,676</span><small>2,678 &plusmn; 29</small></td></tr>
+      <tr><th scope="row">mandelbrot</th><td>5,000</td><td><span title="median of 5 runs in one job">246</span><small>247 &plusmn; 0.9</small></td><td><span title="median of 5 runs in one job">271</span><small>271 &plusmn; 1.2</small></td><td><span title="median of 5 runs in one job">221</span><small>225 &plusmn; 7.3</small></td><td><span title="median of 5 runs in one job">229</span><small>230 &plusmn; 2.8</small></td><td><span title="median of 5 runs in one job">2,833</span><small>2,812 &plusmn; 49</small></td><td><span title="median of 5 runs in one job">343</span><small>343 &plusmn; 1.6</small></td><td><span title="median of 5 runs in one job">262</span><small>263 &plusmn; 4.0</small></td><td><span title="median of 5 runs in one job">273</span><small>273 &plusmn; 2.0</small></td><td>&mdash;</td></tr>
+      <tr><th scope="row">merkletrees</th><td>17</td><td><span title="median of 5 runs in one job">1,523</span><small>1,534 &plusmn; 37</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">616</span><small>624 &plusmn; 18</small></td><td><span title="median of 5 runs in one job">642</span><small>641 &plusmn; 4.7</small></td><td><span title="median of 5 runs in one job">1,391</span><small>1,407 &plusmn; 48</small></td><td><span title="median of 5 runs in one job">337</span><small>338 &plusmn; 3.7</small></td><td>&mdash;</td><td>&mdash;</td><td>over 15&nbsp;s</td></tr>
+      <tr><th scope="row">nbody</th><td>5,000,000</td><td><span title="median of 5 runs in one job">237</span><small>237 &plusmn; 2.3</small></td><td><span title="median of 5 runs in one job">218</span><small>223 &plusmn; 8.4</small></td><td><span title="median of 5 runs in one job">157</span><small>157 &plusmn; 0.6</small></td><td><span title="median of 5 runs in one job">187</span><small>187 &plusmn; 0.3</small></td><td><span title="median of 5 runs in one job">235</span><small>240 &plusmn; 9.9</small></td><td><span title="median of 5 runs in one job">213</span><small>213 &plusmn; 0.6</small></td><td><span title="median of 5 runs in one job">255</span><small>255 &plusmn; 2.0</small></td><td><span title="median of 5 runs in one job">222</span><small>222 &plusmn; 1.2</small></td><td>over 15&nbsp;s</td></tr>
+      <tr><th scope="row">nsieve</th><td>12</td><td><span title="median of 5 runs in one job">592</span><small>587 &plusmn; 19</small></td><td><span title="median of 5 runs in one job">550</span><small>556 &plusmn; 18</small></td><td><span title="median of 5 runs in one job">323</span><small>321 &plusmn; 3.9</small></td><td><span title="median of 5 runs in one job">310</span><small>310 &plusmn; 1.9</small></td><td><span title="median of 5 runs in one job">553</span><small>540 &plusmn; 24</small></td><td><span title="median of 5 runs in one job">529</span><small>529 &plusmn; 12</small></td><td><span title="median of 5 runs in one job">528</span><small>528 &plusmn; 16</small></td><td><span title="median of 5 runs in one job">364</span><small>361 &plusmn; 7.2</small></td><td><span title="median of 5 runs in one job">5,103</span><small>5,121 &plusmn; 47</small></td></tr>
+      <tr><th scope="row">spectral-norm</th><td>8,000</td><td><span title="median of 5 runs in one job">3,679</span><small>3,674 &plusmn; 14</small></td><td><span title="median of 5 runs in one job">739&thinsp;*</span><small>747 &plusmn; 20</small></td><td><span title="median of 5 runs in one job">1,441</span><small>1,446 &plusmn; 27</small></td><td><span title="median of 5 runs in one job">2,909</span><small>2,915 &plusmn; 16</small></td><td><span title="median of 5 runs in one job">2,917</span><small>2,917 &plusmn; 5.7</small></td><td><span title="median of 5 runs in one job">2,900</span><small>2,921 &plusmn; 40</small></td><td><span title="median of 5 runs in one job">2,900</span><small>2,900 &plusmn; 12</small></td><td><span title="median of 5 runs in one job">2,903</span><small>2,914 &plusmn; 19</small></td><td>over 15&nbsp;s</td></tr>
       </tbody>
     </table>
     </div>
     <p class="note">* This language has only a multi-threaded program for the problem.
-    &ldquo;Over 5&nbsp;s&rdquo; means the run passed the harness&rsquo;s time limit. A dash means
+    &ldquo;Over 15&nbsp;s&rdquo; means the run passed the harness&rsquo;s time limit. The suite&rsquo;s
+    limit is 5&nbsp;s; our run raises it to 15&nbsp;s so that more of CPython&rsquo;s programs
+    finish. A dash means
     the suite has no program in that language. C is gcc 16.2, clang 18 or zig cc, Rust is 1.100
     or a nightly, Go is 1.27, 1.24 or TinyGo 0.45, and Odin is the November 2024 nightly: each
     cell is the fastest build of that language&rsquo;s programs. The suite&rsquo;s Python
-    programs for knucleotide and spectral-norm use several processes. spectral-norm&rsquo;s ran
-    past the time limit in every job. knucleotide&rsquo;s finished in two of the three jobs, but
-    it timed out in one of the two EPYC 7763 jobs, so its pooled cell here reads &ldquo;over
-    5&nbsp;s&rdquo;; the last table shows each job.</p>
+    programs for knucleotide and spectral-norm use several processes. knucleotide&rsquo;s
+    finished in every job, and spectral-norm&rsquo;s ran past the time limit in every job.
+    CPython&rsquo;s merkletrees program is at the limit: it finished in 14.1&nbsp;s on the Xeon
+    6975P-C and ran past 15&nbsp;s on the other two; the last table shows each job.</p>
     <p class="note">The suite&rsquo;s Zig programs were written for Zig 0.14. The fork ports them
     to Zig 0.17.1, the version Zebra 0.9.1 itself builds through, starting from
     <a href="https://github.com/hanabi1224/Programming-Language-Benchmarks/pull/488">an open
-    pull request</a> to the suite. Two of them got slower in the move. fannkuch-redux&rsquo;s
+    pull request</a> to the suite. Two of them got slower in the move, measured on an AMD EPYC
+    7763 in the runs
+    <a href="https://github.com/torial/Programming-Language-Benchmarks/actions/runs/50514816977">before</a>
+    and
+    <a href="https://github.com/torial/Programming-Language-Benchmarks/actions/runs/50526363773">after</a>
+    the port. fannkuch-redux&rsquo;s
     fastest program, 3-i.zig, went from 1.77&nbsp;s to 3.03&nbsp;s. Its port had to change one
     line: Zig 0.17 no longer allows indexing a vector with a run-time value, so the program now
     reads those bytes through an array. fasta went
@@ -137,105 +144,111 @@
     <table class="spell wide">
       <thead><tr><th scope="col">Problem</th><th scope="col">Input</th><th scope="col">Zebra 0.9.1</th><th scope="col">C</th><th scope="col">Rust</th><th scope="col">Zig 0.17.1</th><th scope="col">Go</th><th scope="col">Nim 2.4.4</th><th scope="col">Odin</th><th scope="col">V 0.5.3</th><th scope="col">Python (CPython 3.15.3)</th></tr></thead>
       <tbody>
-      <tr><th scope="row">fannkuch-redux</th><td>11</td><td><span title="per-job medians: 1,032 / 1,031; 10 runs">1,031&thinsp;*</span><small>1,040 &plusmn; 23</small></td><td>&mdash;</td><td><span title="per-job medians: 418 / 417; 10 runs">417&thinsp;*</span><small>418 &plusmn; 3.1</small></td><td><span title="per-job medians: 661 / 659; 10 runs">661&thinsp;*</span><small>660 &plusmn; 2.7</small></td><td><span title="per-job medians: 706 / 706; 10 runs">706&thinsp;*</span><small>709 &plusmn; 13</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-      <tr><th scope="row">spectral-norm</th><td>8,000</td><td><span title="per-job medians: 1,907 / 1,913; 10 runs">1,909&thinsp;*</span><small>1,922 &plusmn; 28</small></td><td><span title="per-job medians: 752 / 752; 10 runs">752&thinsp;*</span><small>752 &plusmn; 8.4</small></td><td><span title="per-job medians: 511 / 512; 10 runs">512&thinsp;*</span><small>512 &plusmn; 1.4</small></td><td>&mdash;</td><td><span title="per-job medians: 1,863 / 1,872; 10 runs">1,867&thinsp;*</span><small>1,872 &plusmn; 17</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><th scope="row">fannkuch-redux</th><td>11</td><td><span title="median of 5 runs in one job">972&thinsp;*</span><small>969 &plusmn; 19</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">313&thinsp;*</span><small>313 &plusmn; 1.4</small></td><td><span title="median of 5 runs in one job">618&thinsp;*</span><small>619 &plusmn; 6.2</small></td><td><span title="median of 5 runs in one job">663&thinsp;*</span><small>670 &plusmn; 17</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><th scope="row">spectral-norm</th><td>8,000</td><td><span title="median of 5 runs in one job">1,858&thinsp;*</span><small>1,872 &plusmn; 34</small></td><td><span title="median of 5 runs in one job">739&thinsp;*</span><small>747 &plusmn; 20</small></td><td><span title="median of 5 runs in one job">730&thinsp;*</span><small>740 &plusmn; 14</small></td><td>&mdash;</td><td><span title="median of 5 runs in one job">1,488&thinsp;*</span><small>1,487 &plusmn; 17</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
       </tbody>
     </table>
     </div>
 
     <h3>Peak memory</h3>
     <p>The peak memory, in megabytes, of the same program the single-threaded table shows: the
-    largest of its five runs.</p>
+    largest of its five runs. For CPython&rsquo;s four-process knucleotide program the figure
+    may leave out the worker processes: the harness looks for child processes once, just after
+    a program starts.</p>
     <div class="table-scroll">
     <table class="spell wide">
       <thead><tr><th scope="col">Problem</th><th scope="col">Input</th><th scope="col">Zebra 0.9.1</th><th scope="col">C</th><th scope="col">Rust</th><th scope="col">Zig 0.17.1</th><th scope="col">Go</th><th scope="col">Nim 2.4.4</th><th scope="col">Odin</th><th scope="col">V 0.5.3</th><th scope="col">Python (CPython 3.15.3)</th></tr></thead>
       <tbody>
-      <tr><th scope="row">binarytrees</th><td>18</td><td>26.0</td><td>&mdash;</td><td>33.8</td><td>49.9</td><td>52.0</td><td>35.9</td><td>49.7</td><td>130.0</td><td>timed out</td></tr>
-      <tr><th scope="row">fannkuch-redux</th><td>11</td><td>1.9</td><td>&mdash;</td><td>1.9</td><td>1.9</td><td>2.4&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>2.5</td><td>&mdash;</td></tr>
-      <tr><th scope="row">fasta</th><td>2,500,000</td><td>26.4</td><td>&mdash;</td><td>1.9</td><td>2.0</td><td>4.8&thinsp;*</td><td>3.3</td><td>&mdash;</td><td>3.0</td><td>10.2</td></tr>
-      <tr><th scope="row">json-serde</th><td>sample / 5,000</td><td>63.7</td><td>&mdash;</td><td>10.0</td><td>&mdash;</td><td>38.4</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>40.8</td></tr>
-      <tr><th scope="row">knucleotide</th><td>2500000_in</td><td>67.3</td><td>24.8&thinsp;*</td><td>22.4</td><td>39.2</td><td>40.1&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>timed out</td></tr>
-      <tr><th scope="row">lru</th><td>1,000 / 3,000,000</td><td>2.1</td><td>&mdash;</td><td>1.9</td><td>3.5</td><td>2.3</td><td>1.8</td><td>1.8</td><td>timed out</td><td>11.8</td></tr>
-      <tr><th scope="row">mandelbrot</th><td>5,000</td><td>9.7</td><td>6.5</td><td>4.8</td><td>4.9</td><td>5.4</td><td>4.8</td><td>4.8</td><td>5.5</td><td>&mdash;</td></tr>
-      <tr><th scope="row">merkletrees</th><td>17</td><td>1,374.0</td><td>&mdash;</td><td>33.9</td><td>41.9</td><td>35.5</td><td>35.9</td><td>&mdash;</td><td>&mdash;</td><td>timed out</td></tr>
-      <tr><th scope="row">nbody</th><td>5,000,000</td><td>1.9</td><td>1.6</td><td>1.9</td><td>1.9</td><td>2.3</td><td>3.6</td><td>1.6</td><td>2.5</td><td>timed out</td></tr>
-      <tr><th scope="row">nsieve</th><td>12</td><td>41.0</td><td>41.2</td><td>6.6</td><td>6.7</td><td>39.5</td><td>42.5</td><td>40.7</td><td>70.9</td><td>timed out</td></tr>
-      <tr><th scope="row">spectral-norm</th><td>8,000</td><td>2.3</td><td>2.5&thinsp;*</td><td>2.2</td><td>2.1</td><td>3.6</td><td>1.8</td><td>3.0</td><td>3.3</td><td>timed out</td></tr>
+      <tr><th scope="row">binarytrees</th><td>18</td><td>26.1</td><td>&mdash;</td><td>34.0</td><td>50.0</td><td>52.0</td><td>36.0</td><td>49.8</td><td>130.1</td><td>42.3</td></tr>
+      <tr><th scope="row">fannkuch-redux</th><td>11</td><td>2.1</td><td>&mdash;</td><td>2.0</td><td>2.0</td><td>2.4&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>2.5</td><td>&mdash;</td></tr>
+      <tr><th scope="row">fasta</th><td>2,500,000</td><td>26.6</td><td>&mdash;</td><td>2.0</td><td>2.2</td><td>4.8&thinsp;*</td><td>3.5</td><td>&mdash;</td><td>3.1</td><td>10.2</td></tr>
+      <tr><th scope="row">json-serde</th><td>sample / 5,000</td><td>63.8</td><td>&mdash;</td><td>8.0</td><td>&mdash;</td><td>38.6</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>40.9</td></tr>
+      <tr><th scope="row">knucleotide</th><td>2500000_in</td><td>67.4</td><td>24.9&thinsp;*</td><td>22.5</td><td>39.3</td><td>40.2&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>36.5&thinsp;*</td></tr>
+      <tr><th scope="row">lru</th><td>1,000 / 3,000,000</td><td>2.2</td><td>&mdash;</td><td>2.0</td><td>3.7</td><td>2.3</td><td>3.5</td><td>1.9</td><td>timed out</td><td>11.9</td></tr>
+      <tr><th scope="row">mandelbrot</th><td>5,000</td><td>9.8</td><td>6.6</td><td>4.9</td><td>5.0</td><td>3.5</td><td>4.9</td><td>4.8</td><td>8.6</td><td>&mdash;</td></tr>
+      <tr><th scope="row">merkletrees</th><td>17</td><td>1,374.1</td><td>&mdash;</td><td>34.0</td><td>42.0</td><td>35.5</td><td>36.0</td><td>&mdash;</td><td>&mdash;</td><td>timed out</td></tr>
+      <tr><th scope="row">nbody</th><td>5,000,000</td><td>2.1</td><td>2.4</td><td>2.2</td><td>2.0</td><td>2.3</td><td>3.7</td><td>1.7</td><td>2.6</td><td>timed out</td></tr>
+      <tr><th scope="row">nsieve</th><td>12</td><td>41.1</td><td>41.3</td><td>6.8</td><td>6.9</td><td>39.5</td><td>42.5</td><td>40.8</td><td>11.2</td><td>635.0</td></tr>
+      <tr><th scope="row">spectral-norm</th><td>8,000</td><td>2.4</td><td>2.6&thinsp;*</td><td>2.1</td><td>2.2</td><td>3.6</td><td>3.6</td><td>3.1</td><td>3.5</td><td>timed out</td></tr>
       </tbody>
     </table>
     </div>
 
     <h3>Across three runners</h3>
     <p>On one machine the five runs of a program are close: the median standard deviation is
-    about 2% of the time, and five programs in six have a standard deviation under 5%. A
-    different processor moves some results much further. Each cell below is a language&rsquo;s
-    median divided by the fastest single-threaded program&rsquo;s median for that problem in the
-    same job. The three values are for the two AMD EPYC 7763 jobs and then the AMD EPYC 9V45
-    job, in that order. 1.00 is the fastest. A value marked * is a multi-threaded program, so it
+    0.8 to 1.7% of the time, depending on the job, and 86 to 90% of programs have a standard
+    deviation under 5%. A different processor moves some results much further. Each cell below
+    is a language&rsquo;s median divided by the fastest single-threaded program&rsquo;s median
+    for that problem in the same job. The three values are for the Intel Xeon 6973P-C, the
+    Intel Xeon 6975P-C and the AMD EPYC 9V74, in that order. 1.00 is the fastest. A value marked * is a multi-threaded program, so it
     can be below 1.00.</p>
     <div class="table-scroll">
     <table class="spell wide">
       <thead><tr><th scope="col">Problem</th><th scope="col">Input</th><th scope="col">Zebra 0.9.1</th><th scope="col">C</th><th scope="col">Rust</th><th scope="col">Zig 0.17.1</th><th scope="col">Go</th><th scope="col">Nim 2.4.4</th><th scope="col">Odin</th><th scope="col">V 0.5.3</th><th scope="col">Python (CPython 3.15.3)</th></tr></thead>
       <tbody>
-      <tr><th scope="row">binarytrees</th><td>18</td><td>1.81 &middot; 1.74 &middot; 4.19</td><td>&mdash;</td><td>2.26 &middot; 2.13 &middot; 2.19</td><td>2.97 &middot; 3.00 &middot; 4.36</td><td>3.04 &middot; 3.22 &middot; 7.27</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>3.79 &middot; 3.69 &middot; 4.25</td><td>1.81 &middot; 1.77 &middot; 2.52</td><td>over 5 s &middot; over 5 s &middot; 15.56</td></tr>
-      <tr><th scope="row">fannkuch-redux</th><td>11</td><td>1.86 &middot; 1.86 &middot; 2.04</td><td>&mdash;</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.86 &middot; 1.86 &middot; 1.82</td><td>0.47&thinsp;* &middot; 0.47&thinsp;* &middot; 0.42&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>1.91 &middot; 1.92 &middot; 1.98</td><td>&mdash;</td></tr>
-      <tr><th scope="row">fasta</th><td>2,500,000</td><td>4.28 &middot; 4.29 &middot; 4.68</td><td>&mdash;</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.60 &middot; 1.56 &middot; 1.57</td><td>1.31&thinsp;* &middot; 1.33&thinsp;* &middot; 1.47&thinsp;*</td><td>2.63 &middot; 2.69 &middot; 2.86</td><td>&mdash;</td><td>8.12 &middot; 8.32 &middot; 8.47</td><td>50.29 &middot; 51.92 &middot; 38.43</td></tr>
-      <tr><th scope="row">json-serde</th><td>sample / 5,000</td><td>4.15 &middot; 4.21 &middot; 4.44</td><td>&mdash;</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>&mdash;</td><td>2.35 &middot; 2.30 &middot; 2.19</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>8.11 &middot; 7.71 &middot; 7.56</td></tr>
-      <tr><th scope="row">knucleotide</th><td>2500000_in</td><td>3.06 &middot; 3.01 &middot; 3.62</td><td>0.47&thinsp;* &middot; 0.46&thinsp;* &middot; 0.57&thinsp;*</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.02 &middot; 1.01 &middot; 1.11</td><td>1.81&thinsp;* &middot; 1.76&thinsp;* &middot; 1.71&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>12.50&thinsp;* &middot; over 5 s &middot; 17.81&thinsp;*</td></tr>
-      <tr><th scope="row">lru</th><td>1,000 / 3,000,000</td><td>4.01 &middot; 3.64 &middot; 4.74</td><td>&mdash;</td><td>1.35 &middot; 1.39 &middot; 1.63</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>3.86 &middot; 3.53 &middot; 4.24</td><td>3.53 &middot; 3.21 &middot; 3.97</td><td>4.93 &middot; 4.52 &middot; 5.10</td><td>over 5 s &middot; over 5 s &middot; over 5 s</td><td>41.22 &middot; 38.09 &middot; 36.48</td></tr>
-      <tr><th scope="row">mandelbrot</th><td>5,000</td><td>1.10 &middot; 1.09 &middot; 1.13</td><td>1.18 &middot; 1.19 &middot; 1.21</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.01 &middot; 1.01 &middot; 1.03</td><td>9.95 &middot; 9.91 &middot; 7.80</td><td>1.51 &middot; 1.53 &middot; 1.51</td><td>1.15 &middot; 1.14 &middot; 1.17</td><td>1.18 &middot; 1.18 &middot; 1.21</td><td>&mdash;</td></tr>
-      <tr><th scope="row">merkletrees</th><td>17</td><td>3.13 &middot; 3.03 &middot; 5.83</td><td>&mdash;</td><td>1.92 &middot; 1.83 &middot; 1.65</td><td>2.07 &middot; 1.96 &middot; 2.25</td><td>3.32 &middot; 3.34 &middot; 4.96</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>&mdash;</td><td>&mdash;</td><td>over 5 s &middot; over 5 s &middot; over 5 s</td></tr>
-      <tr><th scope="row">nbody</th><td>5,000,000</td><td>2.13 &middot; 2.15 &middot; 1.94</td><td>1.61 &middot; 1.60 &middot; 1.50</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.16 &middot; 1.17 &middot; 1.07</td><td>2.10 &middot; 2.14 &middot; 1.77</td><td>1.95 &middot; 1.96 &middot; 1.74</td><td>2.17 &middot; 2.17 &middot; 1.90</td><td>2.04 &middot; 2.05 &middot; 1.81</td><td>over 5 s &middot; over 5 s &middot; over 5 s</td></tr>
-      <tr><th scope="row">nsieve</th><td>12</td><td>1.64 &middot; 1.55 &middot; 1.83</td><td>1.09 &middot; 1.13 &middot; 1.52</td><td>1.04 &middot; 1.00 &middot; 1.33</td><td>1.09 &middot; 1.06 &middot; 1.00</td><td>1.06 &middot; 1.28 &middot; 1.46</td><td>1.00 &middot; 1.14 &middot; 1.51</td><td>1.07 &middot; 1.23 &middot; 1.59</td><td>1.10 &middot; 1.19 &middot; 1.48</td><td>over 5 s &middot; over 5 s &middot; 23.19</td></tr>
-      <tr><th scope="row">spectral-norm</th><td>8,000</td><td>3.72 &middot; 3.73 &middot; 3.41</td><td>0.72&thinsp;* &middot; 0.72&thinsp;* &middot; 0.71&thinsp;*</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>3.54 &middot; 3.53 &middot; 3.45</td><td>3.56 &middot; 3.57 &middot; 3.35</td><td>3.43 &middot; 3.43 &middot; 3.38</td><td>3.46 &middot; 3.44 &middot; 3.42</td><td>3.44 &middot; 3.43 &middot; 3.30</td><td>over 5 s &middot; over 5 s &middot; over 5 s</td></tr>
+      <tr><th scope="row">binarytrees</th><td>18</td><td>2.50 &middot; 2.53 &middot; 1.91</td><td>&mdash;</td><td>1.75 &middot; 1.78 &middot; 2.08</td><td>2.26 &middot; 2.19 &middot; 3.19</td><td>5.05 &middot; 4.70 &middot; 3.86</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>3.03 &middot; 3.05 &middot; 3.78</td><td>1.95 &middot; 1.59 &middot; 1.97</td><td>9.22 &middot; 9.28 &middot; 12.43</td></tr>
+      <tr><th scope="row">fannkuch-redux</th><td>11</td><td>2.38 &middot; 2.36 &middot; 1.87</td><td>&mdash;</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>2.01 &middot; 2.00 &middot; 1.84</td><td>0.62&thinsp;* &middot; 0.63&thinsp;* &middot; 0.42&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>2.32 &middot; 2.34 &middot; 1.95</td><td>&mdash;</td></tr>
+      <tr><th scope="row">fasta</th><td>2,500,000</td><td>4.07 &middot; 4.09 &middot; 4.46</td><td>&mdash;</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.46 &middot; 1.47 &middot; 1.65</td><td>1.62&thinsp;* &middot; 1.62&thinsp;* &middot; 1.34&thinsp;*</td><td>2.80 &middot; 2.79 &middot; 2.72</td><td>&mdash;</td><td>5.74 &middot; 5.73 &middot; 9.64</td><td>35.80 &middot; 36.40 &middot; 45.46</td></tr>
+      <tr><th scope="row">json-serde</th><td>sample / 5,000</td><td>4.10 &middot; 4.00 &middot; 4.38</td><td>&mdash;</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>&mdash;</td><td>2.23 &middot; 2.14 &middot; 2.30</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>7.72 &middot; 7.62 &middot; 7.99</td></tr>
+      <tr><th scope="row">knucleotide</th><td>2500000_in</td><td>3.46 &middot; 3.43 &middot; 3.27</td><td>0.59&thinsp;* &middot; 0.60&thinsp;* &middot; 0.52&thinsp;*</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.23 &middot; 1.22 &middot; 1.11</td><td>1.59&thinsp;* &middot; 1.55&thinsp;* &middot; 1.62&thinsp;*</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>12.72&thinsp;* &middot; 11.08&thinsp;* &middot; 13.10&thinsp;*</td></tr>
+      <tr><th scope="row">lru</th><td>1,000 / 3,000,000</td><td>5.11 &middot; 5.11 &middot; 4.24</td><td>&mdash;</td><td>1.69 &middot; 1.69 &middot; 1.73</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>3.95 &middot; 3.96 &middot; 3.91</td><td>3.89 &middot; 3.95 &middot; 3.63</td><td>5.16 &middot; 5.18 &middot; 5.08</td><td>over 15&nbsp;s &middot; over 15&nbsp;s &middot; over 15&nbsp;s</td><td>35.87 &middot; 35.85 &middot; 36.74</td></tr>
+      <tr><th scope="row">mandelbrot</th><td>5,000</td><td>1.12 &middot; 1.11 &middot; 1.08</td><td>1.23 &middot; 1.23 &middot; 1.18</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.04 &middot; 1.04 &middot; 1.00</td><td>12.84 &middot; 12.92 &middot; 9.32</td><td>1.55 &middot; 1.56 &middot; 1.44</td><td>1.19 &middot; 1.19 &middot; 1.11</td><td>1.24 &middot; 1.24 &middot; 1.14</td><td>&mdash;</td></tr>
+      <tr><th scope="row">merkletrees</th><td>17</td><td>4.52 &middot; 4.50 &middot; 3.47</td><td>&mdash;</td><td>1.83 &middot; 1.88 &middot; 1.78</td><td>1.90 &middot; 1.99 &middot; 2.21</td><td>4.13 &middot; 4.18 &middot; 3.41</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>&mdash;</td><td>&mdash;</td><td>over 15&nbsp;s &middot; 48.07 &middot; over 15&nbsp;s</td></tr>
+      <tr><th scope="row">nbody</th><td>5,000,000</td><td>1.51 &middot; 1.56 &middot; 2.14</td><td>1.39 &middot; 1.39 &middot; 1.69</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.19 &middot; 1.19 &middot; 1.16</td><td>1.50 &middot; 1.52 &middot; 2.14</td><td>1.36 &middot; 1.37 &middot; 1.98</td><td>1.63 &middot; 1.62 &middot; 2.20</td><td>1.42 &middot; 1.42 &middot; 2.11</td><td>over 15&nbsp;s &middot; over 15&nbsp;s &middot; over 15&nbsp;s</td></tr>
+      <tr><th scope="row">nsieve</th><td>12</td><td>1.91 &middot; 1.90 &middot; 1.66</td><td>1.77 &middot; 1.71 &middot; 1.70</td><td>1.04 &middot; 1.04 &middot; 1.14</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>1.78 &middot; 1.71 &middot; 1.67</td><td>1.70 &middot; 1.70 &middot; 1.36</td><td>1.70 &middot; 1.70 &middot; 1.48</td><td>1.17 &middot; 1.17 &middot; 1.49</td><td>16.46 &middot; 15.85 &middot; 20.49</td></tr>
+      <tr><th scope="row">spectral-norm</th><td>8,000</td><td>2.55 &middot; 2.52 &middot; 3.96</td><td>0.51&thinsp;* &middot; 0.51&thinsp;* &middot; 0.76&thinsp;*</td><td>1.00 &middot; 1.00 &middot; 1.00</td><td>2.02 &middot; 2.00 &middot; 4.05</td><td>2.02 &middot; 2.01 &middot; 4.00</td><td>2.01 &middot; 2.01 &middot; 4.02</td><td>2.01 &middot; 2.01 &middot; 3.99</td><td>2.01 &middot; 2.00 &middot; 4.02</td><td>over 15&nbsp;s &middot; over 15&nbsp;s &middot; over 15&nbsp;s</td></tr>
       </tbody>
     </table>
     </div>
 
     <h3>What the tables show</h3>
     <ul class="plain">
-      <li><strong>mandelbrot</strong>: Zebra is 9 to 13% slower than the fastest program, Rust&rsquo;s,
-      in all three jobs, and faster than C, Odin, V, Nim and Go in each. Its program uses Zebra&rsquo;s
-      SIMD vectors.</li>
-      <li><strong>spectral-norm</strong>, single-threaded: Zebra is 4 to 9% slower than Zig, Go, Nim,
-      Odin and V on the EPYC 7763 and level with them, within 3%, on the EPYC 9V45. Rust&rsquo;s
-      program is 3.4 to 3.7 times faster than Zebra&rsquo;s. On four threads Zebra&rsquo;s program
-      halves its time and is within 3% of Go&rsquo;s in every job, while Rust and C are faster
-      still.</li>
-      <li><strong>nbody</strong>: Zebra is within 2% of Odin, within 11% of Go, Nim and V, and 1.9
-      to 2.2 times slower than Rust. <strong>nsieve</strong>: Zebra is the slowest of the eight
-      compiled languages in every job, 1.55 to 1.83 times slower than the fastest program.</li>
-      <li><strong>fannkuch-redux</strong>: single-threaded, Zebra is level with Zig and V on the
-      EPYC 7763, 3 to 12% behind them on the EPYC 9V45, and 1.9 to 2.0 times slower than Rust. On
-      four threads it is 1.3 to 1.6 times slower than Zig and Go and 2.4 to 2.5 times slower than
-      Rust.</li>
+      <li><strong>mandelbrot</strong>: Zebra is 8 to 12% slower than the fastest program (Rust&rsquo;s
+      on the two Xeons; on the EPYC 9V74 Zig&rsquo;s, with Rust&rsquo;s within 1%), and faster than
+      C, Odin, V, Nim and Go in every job. Its program uses Zebra&rsquo;s SIMD vectors.</li>
+      <li><strong>spectral-norm</strong>, single-threaded: on the two Xeons Zebra is 25 to 27%
+      slower than Zig, Go, Nim, Odin and V; on the EPYC 9V74 it is 1 to 2% faster than all five.
+      Rust&rsquo;s program is 2.5 to 4.0 times faster than Zebra&rsquo;s. On four threads
+      Zebra&rsquo;s program about halves its time. It is 25% slower than Go&rsquo;s on the Xeons and
+      5% slower on the EPYC 9V74, and Rust and C are faster still.</li>
+      <li><strong>nbody</strong>: Zebra is within 3% of Go, and Odin&rsquo;s program is 3 to 8%
+      slower than Zebra&rsquo;s; Zebra is 1 to 14% slower than Nim and V, and 1.5 to 2.1 times
+      slower than Rust. <strong>nsieve</strong>: on the two Xeons Zebra is the slowest of the
+      eight compiled languages, 1.9 times slower than Zig; on the EPYC 9V74 it is 1.7 times
+      slower than Zig, level with Go and 2% faster than C.</li>
+      <li><strong>fannkuch-redux</strong>: single-threaded, Zebra is 18% slower than Zig on the two
+      Xeons and within 2% of it on the EPYC 9V74, within 4% of V in every job, and 1.9 to 2.4 times
+      slower than Rust. On four threads it is 1.4 to 1.6 times slower than Zig and Go and 2.4 to
+      3.1 times slower than Rust.</li>
       <li><strong>fasta, json-serde and knucleotide</strong>, string and map workloads: Zebra is
-      three to 4.7 times slower than the fastest single-threaded program in every job, and it uses
-      more memory than any other language in the table. Zebra 0.9.1&rsquo;s json-serde is 14 to
-      17% slower than 0.9.0&rsquo;s, mostly because each parse first scans the whole input to check its
-      nesting depth (<a href="https://github.com/torial/zebra-language/issues/112">#112</a>).</li>
-      <li><strong>merkletrees</strong> builds millions of small tree nodes. Zebra is 3.0 to 5.8 times
+      3.3 to 4.5 times slower than the fastest single-threaded program in every job, and it uses
+      more memory than any other language in the table. In separate A/B runs, Zebra 0.9.1&rsquo;s
+      json-serde was 14 to 17% slower than 0.9.0&rsquo;s, mostly because each parse first scans the
+      whole input to check its nesting depth
+      (<a href="https://github.com/torial/zebra-language/issues/112">#112</a>).</li>
+      <li><strong>merkletrees</strong> builds millions of small tree nodes. Zebra is 3.5 to 4.5 times
       slower than Nim, depending on the machine. Zebra 0.9 frees a class instance only when the
-      program ends, so its peak memory is 1.4&nbsp;GB where the other languages use 34 to
+      program ends, so its peak memory is 1.4&nbsp;GB where the other compiled languages use 34 to
       42&nbsp;MB (<a href="https://github.com/torial/zebra-language/issues/111">#111</a>).
       Reference counting for class instances is planned for Zebra 1.0.</li>
-      <li><strong>binarytrees</strong> is the result the machine changes most. On the EPYC 7763
-      Zebra and V share second place behind Nim, and Rust&rsquo;s program takes 22 to 25% longer. On the EPYC 9V45 Zebra
-      is fourth, 1.9 times slower than Rust and 1.7 times slower than V. Its peak memory, 26&nbsp;MB,
-      is the lowest in every job. <strong>lru</strong>: Zebra is 3.6 to 4.7 times slower than Zig,
-      3 to 12% slower than Go and 13 to 19% slower than Nim; Odin&rsquo;s program is 7 to 25%
-      slower than Zebra&rsquo;s, and V&rsquo;s does not finish within 5&nbsp;s.</li>
+      <li><strong>binarytrees</strong>: the machine changes Zebra&rsquo;s place. On the EPYC 9V74
+      Zebra is second, 1.9 times slower than Nim, and V&rsquo;s and Rust&rsquo;s programs take 3%
+      and 9% longer than Zebra&rsquo;s. On the two Xeons Zebra is fifth, 2.5 times slower than Nim
+      and 1.4 times slower than Rust. Its peak memory, 26&nbsp;MB, is the lowest in every job.
+      <strong>lru</strong>: Zebra is 4.2 to 5.1 times slower than Zig, 8 to 29% slower than Go and
+      16 to 31% slower than Nim; Odin&rsquo;s program is 1 to 20% slower than Zebra&rsquo;s, and
+      V&rsquo;s does not finish within 15&nbsp;s.</li>
       <li><strong>Python</strong>: the suite has CPython programs for nine of the eleven problems
-      (none for fannkuch-redux or mandelbrot), and Zebra is faster on all nine in every job. On the
-      EPYC 7763 three of CPython&rsquo;s single-process programs finish within the 5&nbsp;s limit:
-      Zebra is 1.8 to 2.0 times
-      faster on json-serde, whose parsing CPython does in C, and 10 to 12 times faster on lru and
-      fasta. On the faster EPYC 9V45 CPython also finishes binarytrees, 3.7 times slower than
-      Zebra, and nsieve, 12.7 times slower. CPython&rsquo;s multi-process knucleotide program,
-      using four cores, takes four to five times as long as Zebra&rsquo;s single-threaded one in
-      the jobs where it finishes. CPython does use less memory than Zebra on fasta (10&nbsp;MB
-      against 26&nbsp;MB) and json-serde (41&nbsp;MB against 64&nbsp;MB).</li>
-      <li>binarytrees and lru both ran past the time limit on Zebra 0.9.0, because of two problems in Zebra&rsquo;s
+      (none for fannkuch-redux or mandelbrot), and Zebra is faster on all nine in every job.
+      CPython finishes six of them within 15&nbsp;s in every job. Zebra is 1.8 to 1.9 times faster
+      on json-serde, whose parsing CPython does in C, 3.7 to 6.5 times faster on binarytrees, 7.0
+      to 8.7 times on lru, 8.3 to 12.4 times on nsieve and 8.8 to 10.2 times on fasta.
+      CPython&rsquo;s knucleotide program uses four processes and takes 3.2 to 4.0 times as long as
+      Zebra&rsquo;s single-threaded one. CPython&rsquo;s merkletrees finished only on the Xeon
+      6975P-C, 10.7 times slower than Zebra; its nbody and spectral-norm ran past 15&nbsp;s in
+      every job, where Zebra&rsquo;s take under 4&nbsp;s. CPython does use less memory than Zebra
+      on fasta (10&nbsp;MB against 27&nbsp;MB) and json-serde (41&nbsp;MB against 64&nbsp;MB).</li>
+      <li>binarytrees and lru both ran past the suite&rsquo;s 5&nbsp;s limit on Zebra 0.9.0, because of two problems in Zebra&rsquo;s
       runtime that our first run found:
         <ul>
           <li>A <code>HashMap</code> that keeps removing and adding keys filled with tombstones and
@@ -259,8 +272,9 @@
     there. For Python it measures CPython alone, on the problems Zebra has programs for, and it
     asks the three multi-process Python programs for the <code>fork</code> start method that
     they were written for: CPython 3.14 changed the default on Linux to <code>forkserver</code>,
-    under which two of them fail. The raw results are attached to
-    <a href="https://github.com/torial/Programming-Language-Benchmarks/actions/runs/50526363773">the
+    under which two of them fail. It also raises the harness&rsquo;s time limit per run from the
+    suite&rsquo;s 5&nbsp;s to 15&nbsp;s (<code>BENCH_TIMEOUT</code>). The raw results are attached to
+    <a href="https://github.com/torial/Programming-Language-Benchmarks/actions/runs/50540136501">the
     run</a>, one log per job; each result file lists all five run times. The fork&rsquo;s harness
     keeps every run. The suite&rsquo;s own harness reruns a batch whose spread looks too large
     and keeps the first quiet one, which makes the reported spread look smaller than it is. The
