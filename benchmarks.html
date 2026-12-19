@@ -116,15 +116,17 @@
     the suite has no program in that language. C is gcc 16.2, clang 18 or zig cc, Rust is 1.100
     or a nightly, Go is 1.27, 1.24 or TinyGo 0.45, and Odin is the November 2024 nightly: each
     cell is the fastest build of that language&rsquo;s programs. The suite&rsquo;s Python
-    programs for knucleotide and spectral-norm use several processes; both ran past the time
-    limit at these inputs, so they are shown here as &ldquo;over 5&nbsp;s&rdquo; rather than in
-    the multi-threaded table.</p>
+    programs for knucleotide and spectral-norm use several processes. spectral-norm&rsquo;s ran
+    past the time limit in every job. knucleotide&rsquo;s finished in two of the three jobs, but
+    it timed out in one of the two EPYC 7763 jobs, so its pooled cell here reads &ldquo;over
+    5&nbsp;s&rdquo;; the last table shows each job.</p>
     <p class="note">The suite&rsquo;s Zig programs were written for Zig 0.14. The fork ports them
     to Zig 0.17.1, the version Zebra 0.9.1 itself builds through, starting from
     <a href="https://github.com/hanabi1224/Programming-Language-Benchmarks/pull/488">an open
     pull request</a> to the suite. Two of them got slower in the move. fannkuch-redux&rsquo;s
-    fastest program, 3-i.zig, went from 1.77&nbsp;s to 3.03&nbsp;s: Zig 0.17 no longer lets it
-    index a vector with a run-time value, so it reads the bytes through an array. fasta went
+    fastest program, 3-i.zig, went from 1.77&nbsp;s to 3.03&nbsp;s. Its port had to change one
+    line: Zig 0.17 no longer allows indexing a vector with a run-time value, so the program now
+    reads those bytes through an array. fasta went
     from 87 to 145&nbsp;ms. The other Zig programs changed by less than 5% or got faster. We have
     not separated the program changes from the compiler change.</p>
 
@@ -210,7 +212,7 @@
       <li><strong>fasta, json-serde and knucleotide</strong>, string and map workloads: Zebra is
       three to 4.7 times slower than the fastest single-threaded program in every job, and it uses
       more memory than any other language in the table. Zebra 0.9.1&rsquo;s json-serde is 14 to
-      17% slower than 0.9.0&rsquo;s, because each parse first scans the whole input to check its
+      17% slower than 0.9.0&rsquo;s, mostly because each parse first scans the whole input to check its
       nesting depth (<a href="https://github.com/torial/zebra-language/issues/112">#112</a>).</li>
       <li><strong>merkletrees</strong> builds millions of small tree nodes. Zebra is 3.0 to 5.8 times
       slower than Nim, depending on the machine. Zebra 0.9 frees a class instance only when the
@@ -219,7 +221,7 @@
       Reference counting for class instances is planned for Zebra 1.0.</li>
       <li><strong>binarytrees</strong> is the result the machine changes most. On the EPYC 7763
       Zebra and V share second place behind Nim, and Rust&rsquo;s program takes 22 to 25% longer. On the EPYC 9V45 Zebra
-      is fourth, 1.9 times slower than Rust and 1.7 times slower than V. Its peak memory, 27&nbsp;MB,
+      is fourth, 1.9 times slower than Rust and 1.7 times slower than V. Its peak memory, 26&nbsp;MB,
       is the lowest in every job. <strong>lru</strong>: Zebra is 3.6 to 4.7 times slower than Zig,
       3 to 12% slower than Go and 13 to 19% slower than Nim; Odin&rsquo;s program is 7 to 25%
       slower than Zebra&rsquo;s, and V&rsquo;s does not finish within 5&nbsp;s.</li>
