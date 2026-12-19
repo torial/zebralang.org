@@ -207,6 +207,8 @@ table.spell th { font-size: 0.9rem; color: var(--ink-soft); }
 .table-scroll { overflow-x: auto; max-width: 100%; }
 table.spell.wide { max-width: none; font-size: 0.9rem; }
 table.spell.wide th, table.spell.wide td { padding: 6px 8px; white-space: nowrap; }
+/* A timing cell: the median, then the mean and standard deviation of the same runs beneath it. */
+table.spell td small { display: block; font-size: 0.78em; color: var(--ink-soft); }
 .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .features h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
 .features ul { margin: 0; padding-left: 1.1em; }
