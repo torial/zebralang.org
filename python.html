@@ -149,8 +149,7 @@ grace: unknown</pre>
 
     <h3 class="pair-title">Comprehensions</h3>
     <p class="pair-note">There are no comprehensions; lists have <code>filter</code> and
-    <code>map</code>, and a lambda is <code>def(x) = expr</code>. Annotating the results with
-    their type keeps this program compiling on 0.9.0, which does not infer them.</p>
+    <code>map</code>, and a lambda is <code>def(x) = expr</code>.</p>
     <div class="pair">
       <div><div class="lang">Python</div>
 <pre class="code py" data-check="python" data-file="evens.py" data-expect="evens.zbr"><code>if __name__ == "__main__":
@@ -161,8 +160,8 @@ grace: unknown</pre>
       <div><div class="lang">Zebra</div>
 <pre class="code zbr" data-check="run" data-file="evens.zbr"><code>def main()
     var nums = [1, 2, 3, 4, 5, 6]
-    var evens: List(int) = nums.filter(def(n) = n % 2 == 0)
-    var squares: List(int) = evens.map(def(n) = n * n)
+    var evens = nums.filter(def(n) = n % 2 == 0)
+    var squares = evens.map(def(n) = n * n)
     print(squares)
     print(squares.len)</code></pre></div>
     </div>

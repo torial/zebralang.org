@@ -6,7 +6,7 @@
 <title>Zebra: a readable language that keeps its contracts</title>
 <meta name="description" content="Zebra is a programming language with contracts, nil tracking and exhaustive pattern matching, compiled to native executables by a compiler written in Zebra.">
 <meta name="checked-examples" content="17">
-<meta name="zebra-release" content="0.9.0">
+<meta name="zebra-release" content="0.9.1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -36,7 +36,7 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">Version 0.9.0 &middot; Windows, Linux, macOS</p>
+      <p class="eyebrow">Version 0.9.1 &middot; Windows, Linux, macOS</p>
       <h1>A readable language that keeps its contracts.</h1>
       <p class="lede">Zebra reads like Python and checks like Eiffel. Contracts, nil tracking and
       exhaustive pattern matching are part of the language, and the compiler that enforces them
@@ -178,7 +178,7 @@ def main()
 def main()
     var h = half(10)
     print(h)</code></pre>
-<pre class="out err" data-out="errors_bad.zbr">errors_bad.zbr:7: error: throws call needs '?' (auto error-propagation was removed; add '?')</pre>
+<pre class="out err" data-out="errors_bad.zbr">errors_bad.zbr:7:13: error: throws call needs '?' (auto error-propagation was removed; add '?')</pre>
       </article>
 
       <article class="card">
@@ -329,7 +329,7 @@ localhost:443 true</pre>
 <section id="features" class="band">
   <div class="wrap">
     <h2>What is in the box</h2>
-    <p class="section-lede">Everything below is part of the 0.9.0 release. Each item is in the
+    <p class="section-lede">Everything below is part of the 0.9.1 release. Each item is in the
     <a href="https://github.com/torial/zebra-language/blob/main/QUICKSTART.md">language reference</a>,
     and the names are taken from the compiler's own list of what it accepts.</p>
     <div class="features">
@@ -488,7 +488,7 @@ def main()
     <h2>Status, plainly</h2>
     <dl class="facts">
       <dt>Release</dt>
-      <dd>0.9.0, published November 2026. Zebra is before 1.0: the language can still change, and
+      <dd>0.9.1, published December 2026. Zebra is before 1.0: the language can still change, and
       each change is listed in the <a href="https://github.com/torial/zebra-language/blob/main/CHANGELOG.md">changelog</a>.</dd>
       <dt>Platforms</dt>
       <dd>Prebuilt for Windows x86-64, Linux x86-64 and macOS on Apple silicon.</dd>
@@ -496,8 +496,8 @@ def main()
       <dd>To native executables, today through Zig. The Zig toolchain ships inside the release, so
       there is nothing else to install. A second backend, through V, is in progress.</dd>
       <dt>Testing</dt>
-      <dd>The 0.9.0 release passed the project's full daily test run: 60 gates, among them 1,058
-      smoke tests, 466 programs whose printed output must match a recorded baseline, and the
+      <dd>The 0.9.1 release passed the project's full daily test run: 66 gates (one of them re-run on
+      its own after it ran out of time on a loaded machine), among them 1,643 smoke tests, 466 programs whose printed output must match a recorded baseline, and the
       compiler rebuilding itself byte-for-byte.</dd>
       <dt>Known bugs</dt>
       <dd>Public, in <a href="https://github.com/torial/zebra-language/blob/main/BUGS.md">BUGS.md</a>.</dd>
