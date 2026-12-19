@@ -203,6 +203,10 @@ table.spell th, table.spell td { text-align: left; padding: 8px 12px; border-bot
 table.spell th { font-size: 0.9rem; color: var(--ink-soft); }
 /* Four columns at 12 px a side do not fit a 360 px phone: the page scrolled sideways by 15 px. */
 @media (max-width: 520px) { table.spell { font-size: 0.88rem; } table.spell th, table.spell td { padding: 6px 5px; } }
+/* Ten columns do not fit a narrow screen: the table scrolls inside its box, not the page. */
+.table-scroll { overflow-x: auto; max-width: 100%; }
+table.spell.wide { max-width: none; font-size: 0.9rem; }
+table.spell.wide th, table.spell.wide td { padding: 6px 8px; white-space: nowrap; }
 .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .features h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
 .features ul { margin: 0; padding-left: 1.1em; }
