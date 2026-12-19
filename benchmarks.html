@@ -83,8 +83,8 @@
     runners (Ubuntu 24.04). Each job got a different processor: an Intel Xeon 6973P-C, an Intel
     Xeon 6975P-C and an AMD EPYC 9V74. Times from different processors are not averaged together,
     because the difference would measure the hardware, so the first three tables come from one
-    job: the one the run lists first, on the Xeon 6973P-C. It was picked by its place in the run,
-    not by its results. In the time tables each cell is the <strong>median</strong> of its five
+    job: the one numbered 1 in the run&rsquo;s matrix, on the Xeon 6973P-C. It was picked by its
+    number, not by its results. In the time tables each cell is the <strong>median</strong> of its five
     runs in milliseconds, with the <strong>mean &plusmn; standard deviation</strong> of the same
     runs beneath it. The fourth table compares all three jobs by ratio.</p>
     <p>Python is CPython 3.15.3 running the suite&rsquo;s own Python programs. It is the
@@ -217,12 +217,13 @@
       eight compiled languages, 1.9 times slower than Zig; on the EPYC 9V74 it is 1.7 times
       slower than Zig, level with Go and 2% faster than C.</li>
       <li><strong>fannkuch-redux</strong>: single-threaded, Zebra is 18% slower than Zig on the two
-      Xeons and within 2% of it on the EPYC 9V74, within 4% of V in every job, and 1.9 to 2.4 times
+      Xeons and within 2% of it on the EPYC 9V74, within 5% of V in every job, and 1.9 to 2.4 times
       slower than Rust. On four threads it is 1.4 to 1.6 times slower than Zig and Go and 2.4 to
       3.1 times slower than Rust.</li>
       <li><strong>fasta, json-serde and knucleotide</strong>, string and map workloads: Zebra is
-      3.3 to 4.5 times slower than the fastest single-threaded program in every job, and it uses
-      more memory than any other language in the table. In separate A/B runs, Zebra 0.9.1&rsquo;s
+      3.3 to 4.5 times slower than the fastest single-threaded program in every job. It uses more
+      memory than any other language in the table on fasta and json-serde, and more than every
+      compiled language on knucleotide. In separate A/B runs, Zebra 0.9.1&rsquo;s
       json-serde was 14 to 17% slower than 0.9.0&rsquo;s, mostly because each parse first scans the
       whole input to check its nesting depth
       (<a href="https://github.com/torial/zebra-language/issues/112">#112</a>).</li>
