@@ -209,6 +209,12 @@ table.spell.wide { max-width: none; font-size: 0.9rem; }
 table.spell.wide th, table.spell.wide td { padding: 6px 8px; white-space: nowrap; }
 /* A timing cell: the median, then the mean and standard deviation of the same runs beneath it. */
 table.spell td small { display: block; font-size: 0.78em; color: var(--ink-soft); }
+/* A model's portrait beside its name (ai.html): a hologram zebra per model family. */
+table.spell td.who { white-space: nowrap; }
+table.spell img.avatar { width: 44px; height: 44px; border-radius: 50%; vertical-align: middle;
+  margin-right: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+@media (max-width: 520px) { table.spell td.who { white-space: normal; }
+  table.spell img.avatar { display: block; width: 36px; height: 36px; margin: 0 0 4px; } }
 .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .features h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
 .features ul { margin: 0; padding-left: 1.1em; }
