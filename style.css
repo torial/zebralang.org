@@ -296,6 +296,10 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
 .mascot.backend.second { right: 24px; }
 .mascot-pair .mascot.backend:not(.second) { right: 140px; }
 .mascot-pair > h2, .mascot-pair > .section-lede { padding-right: 270px; }
+/* The race car (benchmarks.html) is landscape, half again as wide as the upright mascots, so it is
+   shorter to take the same width of margin. */
+@media (min-width: 1181px) { .mascot.hero-pose.beside-prose.racer { height: 128px; top: 24px; } }
+@media (min-width: 901px) and (max-width: 1180px) { .mascot.hero-pose.beside-prose.racer { height: 88px; } }
 /* A square picture on its own dark background (the hologram zebra), not a cut-out: a rounded card. */
 .mascot.holo { border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
 .hero-mascot { display: block; width: 240px; height: auto; max-width: 70%; margin: 34px 0 0; border-radius: 22px;
