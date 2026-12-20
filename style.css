@@ -288,7 +288,7 @@ footer { padding: 32px 0 48px; color: var(--ink-soft); font-size: 0.92rem; borde
 /* Two carriers side by side: the zebra on the Ziguana (Zig) and on the Veasel (V). */
 .mascot.backend { height: 190px; top: -70px; }
 .mascot.backend.second { right: 24px; }
-.mascot-pair > .mascot.backend:not(.second) { right: 140px; }
+.mascot-pair .mascot.backend:not(.second) { right: 140px; }
 .mascot-pair > h2, .mascot-pair > .section-lede { padding-right: 270px; }
 .hero-mascot { display: block; width: 240px; height: auto; max-width: 70%; margin: 34px 0 0; border-radius: 22px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); transform: rotate(-2.5deg); transition: transform 0.25s ease; }
