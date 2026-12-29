@@ -39,8 +39,8 @@
     <p class="eyebrow">Benchmarks</p>
     <h1>How fast is Zebra?</h1>
     <p class="lede">Zebra, measured in two public benchmark suites with each suite&rsquo;s
-    own harness, on GitHub&rsquo;s machines. Each table comes from one machine, except the one that compares
-    three. These
+    own harness, on GitHub&rsquo;s machines. Each table comes from one machine, except the two whose columns are
+    machines. These
     are our runs, not either suite&rsquo;s official results.</p>
   </div>
   </div>
@@ -227,7 +227,8 @@
       compiled language on knucleotide. In separate A/B runs, Zebra 0.9.1&rsquo;s json-serde was
       14 to 17% slower than 0.9.0&rsquo;s, mostly because each parse first scans the whole input
       to check its nesting depth
-      (<a href="https://github.com/torial/zebra-language/issues/112">#112</a>).</li>
+      (<a href="https://github.com/torial/zebra-language/issues/112">#112</a>). Zebra 0.9.2
+      removes that scan; see <a href="#zebra-092">Zebra 0.9.2 against 0.9.1</a> below.</li>
       <li><strong>merkletrees</strong> builds millions of small tree nodes. Zebra&rsquo;s program
       builds each short-lived tree inside an <code>allocate Arena()</code> block, as its
       binarytrees program does, so the tree&rsquo;s memory is freed when the block ends; its peak
@@ -267,6 +268,34 @@
         </ul>
       Zebra 0.9.1 fixes both.</li>
     </ul>
+
+    <h3 id="zebra-092">Zebra 0.9.2 against 0.9.1</h3>
+    <p>The tables above are Zebra 0.9.1. We ran the same suite again with Zebra 0.9.2, with
+    nothing else changed
+    (<a href="https://github.com/torial/Programming-Language-Benchmarks/actions/runs/52592966665">the
+    run</a>). Two of its three jobs got the same processors as before, an Intel Xeon 6975P-C
+    and an AMD EPYC 9V74, so 0.9.2 can be compared with 0.9.1 on the same processor. One
+    problem changed:</p>
+    <div class="table-scroll">
+    <table class="spell">
+      <thead><tr><th scope="col">json-serde input</th><th scope="col">Xeon 6975P-C (ms)</th><th scope="col">EPYC 9V74 (ms)</th><th scope="col">Peak memory (MB)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">sample / 5,000</th><td>81.4 &rarr; 65.8 (&minus;19%)</td><td>97.2 &rarr; 79.3 (&minus;18%)</td><td>63.8 &rarr; 50.2</td></tr>
+      <tr><th scope="row">canada / 15</th><td>546.1 &rarr; 442.7 (&minus;19%)</td><td>551.7 &rarr; 503.2 (&minus;9%)</td><td>415.7 &rarr; 259.3</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Zebra 0.9.2&rsquo;s <code>Json.parse</code> checks the nesting depth as it parses
+    instead of scanning the whole input first
+    (<a href="https://github.com/torial/zebra-language/issues/112">#112</a>), and it keeps its
+    working memory in an arena that is freed when the parse ends. Each cell is the median of
+    five runs. Every other problem was within 3% of 0.9.1 on both processors, on every
+    input, except nsieve on its larger input on the EPYC 9V74, 8% faster; Go&rsquo;s program
+    ran 10% faster there too, so that is the machine. helloworld, which takes about a
+    millisecond, is left out. json-serde still uses
+    more memory in Zebra than in the other languages that have a program for it: 50&nbsp;MB
+    against CPython&rsquo;s 41&nbsp;MB, Go&rsquo;s 38.5&nbsp;MB and Rust&rsquo;s 8&nbsp;MB in
+    the new run&rsquo;s first job.</p>
 
     <h3>How to check it</h3>
     <p>The Zebra programs and the build line are on the fork&rsquo;s
