@@ -249,8 +249,9 @@ def main()
 
     <h3 class="pair-title">Generators</h3>
     <p class="pair-note"><code>yield</code> works as it does in Python. A generator's return
-    type is <code>Iter(T)</code>, and the loop pulls one value at a time. Python's
-    <code>a, b = b, a + b</code> has no Zebra spelling yet, so a temporary does the swap.</p>
+    type is <code>Iter(T)</code>, and the loop pulls one value at a time.
+    <code>a, b = b, a + b</code> is written the same way: the whole right side is evaluated
+    before either name is assigned.</p>
     <div class="pair">
       <div><div class="lang">Python</div>
 <pre class="code py" data-check="python" data-file="fib.py" data-expect="fib.zbr"><code>def fib():
@@ -270,9 +271,7 @@ if __name__ == "__main__":
     var b = 1
     while true
         yield a
-        var t = a + b
-        a = b
-        b = t
+        a, b = b, a + b
 
 def main()
     for n in fib()
